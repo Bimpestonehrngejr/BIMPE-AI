@@ -2,13 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIMPE AI V1.1 PRO - Vrai Jingle Bells 🔊🎄 - By Bimpe Stonehenge Jr.</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>BIMPE-AI - App</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif}
-body{background:#070B14;color:#F9FAFB;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden}
-#christmasBg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at top,#0B1226 0%,#070B14 55%,#05070F 100%)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#040F1E;color:#ECECF1;display:flex;justify-content:center;min-height:100dvh;overflow:hidden;background-image:radial-gradient(ellipse at 20% 0%,rgba(239,68,68,.22) 0%,transparent 45%),radial-gradient(ellipse at 80% 0%,rgba(34,197,94,.22) 0%,transparent 45%),linear-gradient(180deg,#040F1E,#071E33 45%,#02070D)}
 #snowCanvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 .christmas-lights{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-around;padding:0 8px;pointer-events:none}
 .christmas-lights span{width:10px;height:10px;border-radius:50%;margin-top:6px;animation:lightBlink 1.2s infinite;box-shadow:0 0 10px currentColor}
@@ -23,259 +22,425 @@ body{background:#070B14;color:#F9FAFB;display:flex;justify-content:center;min-he
 .christmas-lights span:nth-child(9){background:#F59E0B;color:#F59E0B;animation-delay:.7s}
 .christmas-lights span:nth-child(10){background:#06B6D4;color:#06B6D4;animation-delay:.9s}
 @keyframes lightBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
-#splash{position:fixed;inset:0;background:#070B14;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-#splash .logo-splash{width:92px;height:92px;background:linear-gradient(135deg,#EF4444,#22C55E);border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;animation:float 1.8s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
-#splash b{font-size:28px;font-family:'Plus Jakarta Sans',sans-serif}#splash b span{background:linear-gradient(90deg,#EF4444,#22C55E);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#splash p{color:#9CA3AF;font-size:13px;letter-spacing:.5px;text-transform:uppercase;font-weight:600}
-#splash .bar{width:180px;height:4px;background:#1F2937;border-radius:100px;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#EF4444,#22C55E,#F59E0B);border-radius:100px;animation:slideBar 1s infinite}
-@keyframes slideBar{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
-.app{width:100%;max-width:460px;min-height:100vh;display:flex;flex-direction:column;padding:0 16px 12px;position:relative;z-index:3}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:8px}
-.profile-bar{display:flex;align-items:center;gap:10px;background:rgba(17,24,39,.85);border:1px solid #1F2937;border-radius:100px;padding:5px 12px 5px 5px;cursor:pointer;flex:1;min-width:0}
-.ai-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;flex-shrink:0;border:2px solid #fff}
-.ai-avatar .online{position:absolute;bottom:-1px;right:-1px;width:13px;height:13px;background:#22C55E;border:2px solid #111827;border-radius:50%}
-.profile-info{line-height:1.2}.profile-info b{font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;display:flex;gap:4px;align-items:center}
-.profile-info b .tick{width:16px;height:16px;background:#6366F1;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
-.profile-info span{font-size:11px;color:#22C55E;font-weight:700;display:flex;gap:4px;align-items:center}
-.profile-info span i{width:7px;height:7px;background:#22C55E;border-radius:50%;display:inline-block;animation:blink 1.2s infinite}
-.music-btn{width:42px;height:42px;border-radius:50%;border:2px solid #22C55E;background:linear-gradient(135deg,#EF4444,#22C55E);color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(34,197,94,.4)}
-.music-btn.muted{background:#1F2937;border-color:#374151;box-shadow:none}
-.dots-btn{width:40px;height:40px;border-radius:12px;border:1px solid #1F2937;background:#111827;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.menu{position:absolute;top:62px;right:16px;background:#111827;border:1px solid #1F2937;border-radius:16px;width:260px;display:none;flex-direction:column;overflow:hidden;z-index:999;box-shadow:0 20px 40px rgba(0,0,0,.6);padding:6px}
+.app{width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;position:relative;z-index:3;background:linear-gradient(180deg,#040F1E,#0A1F35);overflow:hidden}
+.app-header{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(4,15,30,.9);backdrop-filter:blur(10px);position:relative;z-index:10}
+.app-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid #fff}
+.app-title{flex:1;min-width:0;line-height:1.15}
+.app-title b{font-size:15px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.app-title b i{font-size:10px;background:#EF4444;color:#fff;padding:3px 6px;border-radius:100px;font-style:normal;font-weight:800}
+.app-title span{font-size:11px;color:#B0B3BC;font-weight:600;display:flex;align-items:center;gap:5px}
+.app-title span em{width:7px;height:7px;background:#22C55E;border-radius:50%;display:inline-block}
+.icon-btn-top{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#1A1F2A;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.menu{position:absolute;top:58px;right:12px;background:#1A1F2A;border:1px solid rgba(255,255,255,.12);border-radius:18px;width:250px;display:none;flex-direction:column;overflow:hidden;z-index:100;box-shadow:0 20px 40px rgba(0,0,0,.6);padding:6px}
 .menu.open{display:flex}
-.menu button{background:transparent;border:none;color:#E5E7EB;text-align:left;padding:12px;font-size:14px;cursor:pointer;display:flex;gap:10px;align-items:center;border-radius:10px;width:100%}
-.menu button.gold{color:#F59E0B;font-weight:700}
-.hero{background:linear-gradient(135deg,rgba(17,24,39,.95),rgba(30,27,75,.95) 45%,rgba(20,83,45,.95));border:1px solid rgba(34,197,94,.4);border-radius:24px;padding:20px;text-align:center;margin-bottom:12px;position:relative;overflow:hidden}
-.hero .ai-profile-big{width:88px;height:88px;margin:0 auto;background:linear-gradient(135deg,#EF4444,#22C55E,#F59E0B);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;border:3px solid #fff;position:relative}
-.hero .ai-profile-big .online-big{position:absolute;bottom:4px;right:4px;width:18px;height:18px;background:#22C55E;border:3px solid #111827;border-radius:50%}
-.hero h1{font-size:25px;margin-top:12px;font-family:'Plus Jakarta Sans',sans-serif}
-.hero h1 span{background:linear-gradient(90deg,#FCA5A5,#86EFAC,#FDE68A);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#D1D5DB;font-size:13px;margin-top:6px;line-height:1.6}
-.hero .pill{display:inline-flex;gap:6px;margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:7px 12px;border-radius:100px;font-size:11px;font-weight:700}
-.creator{font-size:11px;color:#9CA3AF;margin-top:10px}.creator b{color:#fff}
-.music-hint{background:rgba(239,68,68,.15);border:1px solid rgba(34,197,94,.5);border-radius:14px;padding:10px 12px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.music-hint b{font-size:12px}.music-hint small{font-size:11px;color:#9CA3AF;display:block}
-.music-hint button{background:linear-gradient(135deg,#EF4444,#22C55E);border:none;color:#fff;padding:9px 14px;border-radius:100px;font-weight:800;cursor:pointer;font-size:12px;flex-shrink:0;white-space:nowrap}
-.music-test{background:#F59E0B;color:#000;border-radius:14px;padding:12px;margin:0 0 10px;text-align:center;font-weight:800;font-size:13px;cursor:pointer}
-.christmas-banner{background:linear-gradient(90deg,#EF4444,#F59E0B,#22C55E);border-radius:14px;padding:10px 12px;margin:0 0 10px;text-align:center;font-size:13px;font-weight:800;color:#fff}
-.date-bar{background:rgba(17,24,39,.9);border:1px solid #1F2937;border-radius:14px;padding:10px 12px;margin:2px 0 10px;text-align:center;font-size:12px;color:#fff;font-weight:600;display:flex;justify-content:center;gap:8px;align-items:center}
-.date-bar span{color:#9CA3AF}
-.date-bar .live{width:8px;height:8px;background:#22C55E;border-radius:50%;display:inline-block}
-.annonce-box{background:rgba(17,24,39,.92);border:1px solid #F59E0B;border-radius:18px;padding:16px;margin:0 0 12px}
-.annonce-box .annonce-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.annonce-box .annonce-top b{color:#F59E0B;font-size:12px}
-.annonce-box .annonce-top span{font-size:10px;color:#9CA3AF;background:#1F2937;padding:5px 8px;border-radius:100px;font-weight:700}
-.annonce-box p{font-size:13px;line-height:1.65;color:#E5E7EB;white-space:pre-wrap}
-.annonce-box small{font-size:11px;color:#9CA3AF;display:block;margin-top:8px}
-.warn-banner{background:#F59E0B;color:#111827;padding:12px;border-radius:14px;margin:0 0 10px;text-align:center;font-weight:800;font-size:13px;display:none}
-.blocked-banner{background:#EF4444;color:#fff;padding:14px;border-radius:14px;margin:0 0 10px;text-align:center;font-weight:800;font-size:13px;display:none}
-.blocked-banner button{background:#fff;color:#EF4444;border:none;padding:10px 16px;border-radius:100px;font-weight:800;cursor:pointer;margin-top:8px;width:100%}
-.chat{flex:1;background:rgba(17,24,39,.92);border:1px solid #1F2937;border-radius:20px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;min-height:280px}
-.msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:14px;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
-.msg .msg-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:2px solid #fff}
-.msg.ai{background:#1F2937;align-self:flex-start;border-bottom-left-radius:6px;border:1px solid #374151}
-.msg.me{background:linear-gradient(135deg,#6366F1,#8B5CF6);align-self:flex-end;border-bottom-right-radius:6px;color:#fff;flex-direction:row-reverse}
-.msg .msg-text{flex:1}.msg small{display:block;font-size:10px;opacity:.6;margin-top:6px;font-weight:600}
-.typing{display:flex;gap:4px;padding:14px 16px}.typing i{width:7px;height:7px;background:#22C55E;border-radius:50%;display:block;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
-.sug{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}.sug button{flex-shrink:0;background:rgba(17,24,39,.9);border:1px solid #1F2937;color:#E5E7EB;padding:10px 14px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-.input-bar{display:flex;gap:8px;align-items:center;margin-top:10px;background:rgba(17,24,39,.95);border:1px solid #1F2937;border-radius:100px;padding:5px 5px 5px 16px}
-.input-bar input{flex:1;min-width:0;padding:10px 0;border:none;background:transparent;color:#fff;font-size:15px;outline:none}
-.icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:#1F2937;color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}.icon-btn.send{background:linear-gradient(135deg,#EF4444,#22C55E)}
-footer{text-align:center;font-size:11px;color:#9CA3AF;margin-top:12px;line-height:1.6}footer b{color:#fff}
+.menu button{background:transparent;border:none;color:#ECECF1;text-align:left;padding:12px;font-size:14px;cursor:pointer;display:flex;gap:10px;align-items:center;border-radius:12px;width:100%}
+.menu button.gold{color:#FFD700;font-weight:800;background:rgba(255,215,0,.1)}
+.welcome{margin:12px 14px 0;background:linear-gradient(135deg,#1A1F2A,#20242F 60%,#1A2B1F);border:1px solid rgba(255,215,0,.35);border-radius:20px;padding:14px;text-align:center;position:relative;overflow:hidden;flex-shrink:0}
+.welcome .w-avatar{width:52px;height:52px;margin:0 auto;background:linear-gradient(135deg,#EF4444,#22C55E,#F59E0B);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid #fff}
+.welcome h1{font-size:17px;margin-top:8px}
+.welcome h1 span{color:#FFD700}
+.welcome p{font-size:11.5px;color:#B0B3BC;margin-top:4px;line-height:1.5}
+.welcome .pill{display:inline-flex;gap:6px;margin-top:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:100px;font-size:10px;font-weight:700}
+.welcome .creator{font-size:10px;color:#8A8F98;margin-top:7px}.welcome .creator b{color:#FFD700}
+.christmas-banner{background:linear-gradient(90deg,#EF4444,#F59E0B,#22C55E);border-radius:14px;padding:10px 12px;margin:10px 14px 0;text-align:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.date-pill{margin:10px 14px 0;display:flex;justify-content:center;gap:8px;align-items:center;background:#1A1F2A;border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:7px 12px;font-size:11px;font-weight:600;color:#B0B3BC;flex-shrink:0}
+.date-pill b{color:#fff}.date-pill i{width:7px;height:7px;background:#22C55E;border-radius:50%;display:inline-block}
+.annonce-app{margin:10px 14px 0;background:#1A1F2A;border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:11px 12px;flex-shrink:0}
+.annonce-app .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.annonce-app .top b{font-size:11px;color:#FFD700}
+.annonce-app .top span{font-size:9px;background:#EF4444;color:#fff;padding:4px 7px;border-radius:100px;font-weight:800}
+.annonce-app p{font-size:12px;line-height:1.5;color:#ECECF1}
+.annonce-app small{font-size:10px;color:#8A8F98}
+.warn-banner{background:#FFD700;color:#000;padding:9px;border-radius:12px;margin:10px 14px 0;text-align:center;font-weight:800;font-size:12px;display:none}
+.blocked-banner{background:#EF4444;color:#fff;padding:11px;border-radius:12px;margin:10px 14px 0;text-align:center;font-weight:800;font-size:12px;display:none}
+.blocked-banner button{background:#fff;color:#EF4444;border:none;padding:9px;border-radius:100px;font-weight:800;cursor:pointer;margin-top:7px;width:100%}
+.chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.chat::-webkit-scrollbar{width:4px}.chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:100px}
+.msg{max-width:92%;display:flex;gap:9px;align-items:flex-start;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.msg .msg-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;border:1.5px solid rgba(255,255,255,.3);margin-top:1px}
+.msg.ai{align-self:flex-start}
+.msg.ai .msg-bubble{background:#1E2530;border:1px solid rgba(255,255,255,.07);border-radius:18px;border-top-left-radius:6px;padding:11px 13px;font-size:14px;line-height:1.6}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg.me .msg-bubble{background:#10A37F;color:#fff;border-radius:18px;border-top-right-radius:6px;padding:11px 13px;font-size:14px;line-height:1.6}
+.msg small{display:block;font-size:10px;color:#8A8F98;margin-top:6px;font-weight:600}
+.msg.me small{text-align:right;color:rgba(255,255,255,.7)}
+.typing{display:flex;gap:4px;padding:12px 14px;background:#1E2530;border-radius:18px;border-top-left-radius:6px;width:fit-content}.typing i{width:7px;height:7px;background:#22C55E;border-radius:50%;display:block;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.sug{display:flex;gap:7px;overflow-x:auto;padding:10px 14px 2px;scrollbar-width:none}.sug::-webkit-scrollbar{display:none}
+.sug button{flex-shrink:0;background:#1A1F2A;border:1px solid rgba(255,255,255,.12);color:#ECECF1;padding:9px 13px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.composer{padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#040F1E 30%);flex-shrink:0}
+.composer-box{display:flex;align-items:flex-end;gap:8px;background:#1E2530;border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:6px 6px 6px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.composer-box input{flex:1;min-width:0;padding:10px 0;border:none;background:transparent;color:#fff;font-size:15px;outline:none}
+.composer-box input::placeholder{color:#8A8F98}
+.send-btn{width:42px;height:42px;border-radius:50%;border:none;background:#fff;color:#000;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900}
+.send-btn:active{transform:scale(.94)}
+.composer small{display:block;text-align:center;font-size:10px;color:#6B7280;margin-top:7px}
+#splash{position:fixed;inset:0;background:#040F1E;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#splash .logo-splash{width:84px;height:84px;background:linear-gradient(135deg,#EF4444,#22C55E);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;animation:float 1.8s ease-in-out infinite;border:3px solid #fff}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#splash b{font-size:26px}#splash b span{color:#FFD700}
+#splash p{color:#8A8F98;font-size:12px;letter-spacing:.5px;text-transform:uppercase;font-weight:700}
+#splash .bar{width:160px;height:4px;background:#1F2937;border-radius:100px;overflow:hidden}#splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#EF4444,#FFD700,#22C55E);border-radius:100px;animation:slideBar 1s infinite}
+@keyframes slideBar{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:none;justify-content:center;align-items:flex-end}.modal.open{display:flex}
-.modal-box{width:100%;max-width:440px;background:#111827;border:1px solid #1F2937;border-radius:24px 24px 0 0;padding:22px;max-height:88vh;overflow-y:auto}
-.modal-box h3{font-size:19px;font-family:'Plus Jakarta Sans',sans-serif}.modal-box h3 span{color:#22C55E}.modal-box p{color:#9CA3AF;font-size:13px;margin-bottom:14px;line-height:1.6}.modal-box label{font-size:12px;color:#9CA3AF;display:block;margin:10px 0 5px;font-weight:700}.modal-box input,.modal-box textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #374151;background:#1F2937;color:#fff;font-size:15px;outline:none}.modal-box textarea{min-height:120px;resize:vertical}.modal-box button.main{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#EF4444,#22C55E);color:#fff;font-weight:800;margin-top:14px;cursor:pointer}.modal-box button.close{width:100%;background:#1F2937;border:none;color:#fff;padding:12px;border-radius:12px;margin-top:10px;cursor:pointer;font-weight:600}
-.error{background:#EF4444;color:#fff;padding:11px;border-radius:12px;font-size:13px;display:none;margin-top:10px;text-align:center}.success{background:#22C55E;color:#fff;padding:11px;border-radius:12px;font-size:13px;display:none;margin-top:10px;text-align:center}
-.pass-wrap{position:relative}.pass-wrap input{padding-right:48px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;background:transparent;font-size:18px;cursor:pointer}
-.copy-box{background:#0B0F19;border:1px dashed #F59E0B;border-radius:12px;padding:12px;margin-top:12px;display:none}.copy-box p{color:#F59E0B;font-size:12px}.copy-box code{color:#fff;font-size:11px;word-break:break-all;display:block;margin:8px 0;line-height:1.5}
-.rules-box{background:#1F2937;border-radius:12px;padding:13px;margin:8px 0;font-size:13px;line-height:1.6;border:1px solid #374151}.rules-box b{color:#fff}
-.checkbox-row{display:flex;gap:10px;align-items:flex-start;background:#1F2937;border:1px solid #374151;border-radius:12px;padding:12px;margin-top:12px}.checkbox-row input{width:20px;height:20px;flex-shrink:0;accent-color:#22C55E}.checkbox-row label{font-size:12px;line-height:1.5;color:#D1D5DB;margin:0}
-.profile-card{display:flex;gap:14px;align-items:center;background:#1F2937;border:1px solid #374151;border-radius:16px;padding:14px;margin-bottom:12px}
-.profile-card .big-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:32px;border:3px solid #fff;flex-shrink:0;position:relative}
-.profile-card .big-avatar .online{position:absolute;bottom:2px;right:2px;width:14px;height:14px;background:#22C55E;border:2px solid #1F2937;border-radius:50%}
+.modal-box{width:100%;max-width:460px;background:#171C26;border:1px solid rgba(255,255,255,.12);border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow-y:auto}
+.modal-box h3{font-size:18px}.modal-box h3 span{color:#22C55E}.modal-box p{color:#9CA3AF;font-size:12px;margin-bottom:12px;line-height:1.6}.modal-box label{font-size:11px;color:#FDE68A;display:block;margin:9px 0 4px;font-weight:800}.modal-box input,.modal-box textarea{width:100%;padding:12px;border-radius:14px;border:1px solid #374151;background:#1E2530;color:#fff;font-size:14px;outline:none}.modal-box textarea{min-height:110px;resize:vertical}.modal-box button.main{width:100%;padding:13px;border:none;border-radius:14px;background:#fff;color:#000;font-weight:900;margin-top:12px;cursor:pointer}.modal-box button.close{width:100%;background:#1E2530;border:none;color:#fff;padding:11px;border-radius:12px;margin-top:9px;cursor:pointer;font-weight:700}
+.error{background:#EF4444;color:#fff;padding:10px;border-radius:11px;font-size:12px;display:none;margin-top:9px;text-align:center}.success{background:#22C55E;color:#fff;padding:10px;border-radius:11px;font-size:12px;display:none;margin-top:9px;text-align:center}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:44px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:none;background:transparent;font-size:17px;cursor:pointer}
+.copy-box{background:#1E2530;border:1px dashed #FFD700;border-radius:11px;padding:11px;margin-top:11px;display:none}.copy-box p{color:#FFD700;font-size:11px}.copy-box code{color:#fff;font-size:10px;word-break:break-all;display:block;margin:7px 0;line-height:1.5}
+.rules-box{background:#1E2530;border-radius:12px;padding:11px;margin:7px 0;font-size:12px;line-height:1.6;border:1px solid rgba(255,255,255,.1)}.rules-box b{color:#FFD700}
+.checkbox-row{display:flex;gap:9px;align-items:flex-start;background:#1E2530;border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:11px;margin-top:11px}.checkbox-row input{width:19px;height:19px;flex-shrink:0;accent-color:#22C55E}.checkbox-row label{font-size:11px;line-height:1.5;color:#E2E8F0;margin:0}
+.profile-card{display:flex;gap:12px;align-items:center;background:#1E2530;border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:12px;margin-bottom:11px}
+.profile-card .big-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #fff;flex-shrink:0;position:relative}
+.profile-card .big-avatar .online{position:absolute;bottom:2px;right:2px;width:13px;height:13px;background:#22C55E;border:2px solid #1E2530;border-radius:50%}
 </style>
 </head>
 <body>
 
-<!-- 🔊 1 SEUL VRAI JINGLE BELLS MP3 - RIEN D'AUTRE, AUCUNE FABRICATION -->
-<audio id="jingleAudio" preload="auto" loop playsinline>
-  <source src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jingle%20Bells.mp3" type="audio/mpeg">
-</audio>
-
-<div id="christmasBg"></div>
 <canvas id="snowCanvas"></canvas>
 <div class="christmas-lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-<div id="splash"><div class="logo-splash">🎄</div><b>BIMPE <span>AI</span> 🎅</b><p>Vrai Jingle Bells • Volume 100% 🔊</p><div class="bar"><i></i></div><p style="font-size:10px">Par Bimpe Stonehenge Jr. 👑</p></div>
+<div id="splash"><div class="logo-splash">🎄</div><b>BiMPE-<span>Ai</span></b><p>🎄 Noël • BiMPE-Ai v1.2 • Plus rapide</p><div class="bar"><i></i></div><p style="font-size:10px;text-transform:none;letter-spacing:0">Par Bimpe Stonehenge Jr. 👑</p></div>
 
 <div class="modal" id="creatorCodeModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>👑 Contrôle Créateur</h3><p>Zone réservée au créateur.</p><label>Code Créateur *</label><div class="pass-wrap"><input id="creatorCode" type="password" placeholder="Code créateur"><button type="button" class="eye" onclick="togglePass('creatorCode',this)">👁️</button></div><div class="error" id="creatorCodeError"></div><button class="main" type="button" onclick="verifierCodeCreateur()">👑 Entrer</button><button class="close" type="button" onclick="closeModals()">Annuler</button></div></div>
-<div class="modal" id="creatorModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>📢 Annonce du Créateur</h3><p>Écris une annonce, tout le monde la verra.</p><label>✍️ Ton annonce *</label><textarea id="annonceInput" placeholder="Ex : Prochaine mise à jour..."></textarea><div class="success" id="annonceSuccess"></div><button class="main" type="button" onclick="publierAnnonce()">📢 Publier l'annonce</button><div class="copy-box" id="copyBox"><p>✅ Annonce publiée.</p><code id="copyCode"></code><button class="main" type="button" style="background:#F59E0B;color:#000" onclick="copierAnnonceCode()">📋 Copier le code à mettre sur GitHub</button></div><button class="close" type="button" onclick="closeModals()">Fermer</button></div></div>
-<div class="modal" id="privacyModal"><div class="modal-box"><h3>🛡️ Confidentialité - Créateur + Créature</h3><p id="privacyReason" style="color:#FCA5A5;font-weight:700">Lis bien les règles avant de continuer.</p><div class="rules-box"><b>👑 LE CRÉATEUR : Bimpe Stonehenge Jr.</b><br>Tu ne dois PAS : demander son code, menacer, insulter, pirater.</div><div class="rules-box"><b>🤖 LA CRÉATURE : BIMPE AI</b><br>Tu ne dois PAS : insulter BIMPE AI, lui demander des choses illégales, du contenu sexuel ou violent.</div><div class="rules-box"><b>⚠️ AVERTISSEMENT :</b> 1er = averti, 2ème = averti, 3ème = BIMPE AI ne répond plus.</div><div class="checkbox-row"><input type="checkbox" id="acceptPrivacy"><label>J'ai lu et j'accepte la <b>Confidentialité Créateur + Créature</b>.</label></div><div class="error" id="privacyError"></div><button class="main" type="button" style="background:#22C55E" onclick="validerPrivacy()">✅ J'ai lu, je veux discuter désormais</button></div></div>
-<div class="modal" id="profileModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>Profil de <span>BIMPE AI</span> 🎄</h3><div class="profile-card"><div class="big-avatar">🎄<span class="online"></span></div><div><b>BIMPE AI 🤖 ✅</b><p style="color:#22C55E;font-weight:700;margin:0">● En ligne</p><p style="margin:4px 0 0">Brilliant Intelligence Made for People Everywhere</p></div></div><div class="rules-box"><b>🎄 Édition Vrai Jingle Bells - Volume 100%</b><br>Créateur : <b>Bimpe Stonehenge Jr. 👑</b><br>Version : <b>V1.1 PRO Vrai MP3</b><br>Musique : <b>🔊 Vrai Jingle Bells MP3 - 1 seul fichier, Volume 100%</b></div><button class="close" type="button" onclick="closeModals()">Fermer</button></div></div>
-<div class="modal" id="aboutModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>BIMPE <span>AI</span> 🎄 V1.1 PRO Vrai Jingle Bells 🔊</h3><p>Brilliant Intelligence Made for People Everywhere - 100% Gratuit</p><p style="color:#D1D5DB;line-height:1.7">Créée par <b style="color:#fff">Bimpe Stonehenge Jr. 👑</b>. Vrai Jingle Bells MP3, 1 seul son, sans fabrication, volume 100%, s'arrête quand tu quittes le site.</p><button class="close" type="button" onclick="closeModals()">Fermer</button></div></div>
+<div class="modal" id="creatorModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>📢 Annonce du Créateur</h3><p>Écris une annonce, tout le monde la verra.</p><label>✍️ Ton annonce *</label><textarea id="annonceInput" placeholder="Ex : Prochaine mise à jour..."></textarea><div class="success" id="annonceSuccess"></div><button class="main" type="button" onclick="publierAnnonce()">📢 Publier l'annonce</button><div class="copy-box" id="copyBox"><p>✅ Annonce publiée.</p><code id="copyCode"></code><button class="main" type="button" style="background:#FFD700;color:#000" onclick="copierAnnonceCode()">📋 Copier le code à mettre sur GitHub</button></div><button class="close" type="button" onclick="closeModals()">Fermer</button></div></div>
+<div class="modal" id="privacyModal"><div class="modal-box"><h3>🛡️ Confidentialité - Créateur + Créature</h3><p id="privacyReason" style="color:#FCA5A5;font-weight:700">Lis bien les règles avant de continuer.</p><div class="rules-box"><b>👑 LE CRÉATEUR : Bimpe Stonehenge Jr.</b><br>Tu ne dois PAS : demander son code, menacer, insulter, pirater.</div><div class="rules-box"><b>🤖 LA CRÉATURE : BiMPE-Ai</b><br>Tu ne dois PAS : insulter BiMPE-Ai, lui demander des choses illégales, du contenu sexuel ou violent.</div><div class="rules-box"><b>⚠️ AVERTISSEMENT :</b> 1er = averti, 2ème = averti, 3ème = BiMPE-Ai ne répond plus.</div><div class="checkbox-row"><input type="checkbox" id="acceptPrivacy"><label>J'ai lu et j'accepte la <b>Confidentialité Créateur + Créature</b>.</label></div><div class="error" id="privacyError"></div><button class="main" type="button" style="background:#22C55E;color:#fff" onclick="validerPrivacy()">✅ J'ai lu, je veux discuter désormais</button></div></div>
+<div class="modal" id="profileModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>Profil de <span>BiMPE-Ai</span> 🎄</h3><div class="profile-card"><div class="big-avatar">🎄<span class="online"></span></div><div><b>BiMPE-Ai 🎄 ✅</b><p style="color:#22C55E;font-weight:700;margin:0">● En ligne</p><p style="margin:4px 0 0">Brilliant Intelligence Made for People Everywhere</p></div></div><div class="rules-box"><b>🎄 BiMPE-Ai</b><br>Créateur : <b>Bimpe Stonehenge Jr.</b><br>Nom complet : <b>Bimpe Stonehenge Jr.</b><br>Nom : <b>Bimpe</b> - Prénom : <b>Stonehenge Jr.</b><br>Surnom : <b>Zahèn 369</b> - Autre surnom : <b>Le génie</b><br>Version : <b>BiMPE-Ai v1.2</b></div><button class="close" type="button" onclick="closeModals()">Fermer</button></div></div>
+<div class="modal" id="aboutModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>BiMPE-<span>Ai</span> 🎄 v1.2</h3><p>Brilliant Intelligence Made for People Everywhere - 100% Gratuit</p><p style="color:#D1D5DB;line-height:1.7">Créée par <b style="color:#fff">Bimpe Stonehenge Jr.</b> - Nom complet : Bimpe Stonehenge Jr. - Surnom Zahèn 369, aussi appelé Le génie. Nouvelle mise à jour v1.2 disponible. Prochaine mise à jour v1.3 prévue pour le mercredi 9 Décembre 2026 à 20h00 GMT. ☑️</p><button class="close" type="button" onclick="closeModals()">Fermer</button></div></div>
 
 <div class="app">
-<div class="top">
-<div class="profile-bar" onclick="ouvrirProfilIA()"><div class="ai-avatar">🎄<span class="online"></span></div><div class="profile-info"><b>BIMPE AI <span class="tick">✓</span></b><span><i></i> En ligne • Vrai Jingle Bells 🎄</span></div></div>
-<button class="music-btn" id="musicBtn" type="button" onclick="toggleMusique(event)">🎵</button>
-<button class="dots-btn" type="button" onclick="toggleMenu(event,'menu')">⋮</button>
-<div class="menu" id="menu"><button type="button" onclick="ouvrirProfilIA()">🎄 Voir le profil de BIMPE AI</button><button type="button" onclick="toggleMusique(event)">🎵 Musique Jingle Bells : On / Off</button><button type="button" onclick="effacerChat()">🗑️ Effacer la conversation</button><button type="button" onclick="ouvrirPrivacyManuel()">🛡️ Confidentialité</button><button type="button" onclick="ouvrirParametres()">⚙️ Paramètres</button><button type="button" class="gold" onclick="ouvrirCodeCreateur()">👑 Contrôle Créateur</button><button type="button" onclick="ouvrirAbout()">ℹ️ À propos</button></div>
+<div class="app-header">
+<div class="app-logo" onclick="ouvrirProfilIA()">🎄</div>
+<div class="app-title" onclick="ouvrirProfilIA()"><b>BiMPE-Ai <i>v1.2</i></b><span><em></em> En ligne 🎄</span></div>
+<button class="icon-btn-top" type="button" onclick="toggleMenu(event,'menu')">⋮</button>
+<div class="menu" id="menu"><button type="button" onclick="ouvrirProfilIA()">🎄 Voir le profil de BiMPE-Ai</button><button type="button" onclick="effacerChat()">🗑️ Nouvelle conversation</button><button type="button" onclick="ouvrirPrivacyManuel()">🛡️ Confidentialité</button><button type="button" onclick="ouvrirParametres()">⚙️ Paramètres</button><button type="button" class="gold" onclick="ouvrirCodeCreateur()">👑 Contrôle Créateur</button><button type="button" onclick="ouvrirAbout()">ℹ️ À propos</button></div>
 </div>
 
-<div class="hero"><div class="ai-profile-big">🎄<span class="online-big"></span></div><h1>Bonjour, je suis <span>BIMPE AI</span> 🎅</h1><p>Brilliant Intelligence Made for People Everywhere<br>Vrai Jingle Bells 🎄🔊 - 1 seul son, volume 100%.</p><div class="pill">🎄 Vrai Jingle Bells MP3 • 🔊 Volume 100% • 🆓 100% Gratuit</div><div class="creator">Créateur : <b>Bimpe Stonehenge Jr. 👑</b> | Créature : <b>BIMPE AI 🤖</b></div></div>
+<div class="welcome" id="welcomeCard">
+<div class="w-avatar">🎄</div>
+<h1>Salut Boss, je suis <span>BiMPE-Ai</span> 🎅</h1>
+<p>Plus rapide, plus efficace<br>Sans emoji sauf si tu me le demandes</p>
+<div class="pill">🎄 Noël • Plus rapide • Sans emoji • 🆓 Gratuit</div>
+<div class="creator">Créateur : <b>Bimpe Stonehenge Jr.</b> | Créature : <b>BiMPE-Ai 🎄</b></div>
+</div>
 
-<div class="music-test" onclick="lancerMusiqueForcee(event)">🔊 👆 APPUIE ICI - VRAI JINGLE BELLS - VOLUME 100% 🎄🔊</div>
+<div class="christmas-banner">🎄 🎅 JOYEUX NOËL - BiMPE-Ai v1.2 🎁 ❄️ 🎄</div>
+<div class="date-pill"><i></i> <span id="dateText">...</span> • <b id="timeText">...</b></div>
 
-<div class="music-hint" id="musicHint"><div><b id="musicHintTitle">🎵 Vrai Jingle Bells - Touche 1 fois pour lancer - Volume 100%</b><small id="musicHintSub">1 seul vrai fichier MP3, sans fabrication, jamais mélangé</small></div><button type="button" id="musicHintBtn" onclick="lancerMusiqueForcee(event)">▶️ Lancer</button></div>
+<div class="annonce-app" id="annonceBox"><div class="top"><b>🎄 INFOS DU CRÉATEUR - Bimpe Stonehenge Jr. 👑</b><span id="annonceDate">v1.2</span></div><p id="annonceText">Nouvelle mise à jour v1.2 disponible. Prochaine mise à jour v1.3 prévue pour le mercredi 9 Décembre 2026 à 20h00 GMT. ☑️</p><small>👑 Publié par Bimpe Stonehenge Jr.</small></div>
 
-<div class="christmas-banner">🎄 🎅 JOYEUX NOËL - VRAI JINGLE BELLS - VOLUME 100% 🔊 🎁 ❄️ 🎵</div>
-<div class="date-bar"><span class="live"></span> <span id="dateText">...</span> • <span id="timeText">...</span></div>
-
-<div class="annonce-box" id="annonceBox"><div class="annonce-top"><b>🎄 INFOS DU CRÉATEUR - Bimpe Stonehenge Jr. 👑</b><span id="annonceDate">Bientôt</span></div><p id="annonceText">Prochaine mise à jour prévue pour bientôt avec des fonctionnalités folles</p><small>👑 Publié par Bimpe Stonehenge Jr.</small></div>
-
-<div class="warn-banner" id="warnBanner">⚠️ Avertissement <span id="warnCountText">1</span>/3 - Respecte le Créateur et la Créature 👑🤖</div>
-<div class="blocked-banner" id="blockedBanner">🚫 BIMPE AI NE RÉPOND PLUS<br><button type="button" onclick="ouvrirPrivacyManuel()">⚙️ Ouvrir Paramètres - Lire la Confidentialité</button></div>
+<div class="warn-banner" id="warnBanner">⚠️ Avertissement <span id="warnCountText">1</span>/3 - Respecte le Créateur et la Créature 👑🎄</div>
+<div class="blocked-banner" id="blockedBanner">🚫 BiMPE-Ai NE RÉPOND PLUS<br><button type="button" onclick="ouvrirPrivacyManuel()">⚙️ Ouvrir Paramètres - Lire la Confidentialité</button></div>
 
 <div class="chat" id="chat"></div>
-<div class="sug"><button type="button" onclick="quick('Qui est ton créateur ?')">👑 Créateur</button><button type="button" onclick="quick('C est Noël, chante Jingle Bells')">🎄 Jingle Bells</button><button type="button" onclick="quick('Il est quelle heure ?')">🕐 Heure</button><button type="button" onclick="quick('Aide-moi à réviser')">📚 Réviser</button><button type="button" onclick="quick('Donne-moi une idée de cadeau de Noël')">🎁 Cadeau Noël</button></div>
-<div class="input-bar"><input id="inp" placeholder="Pose ta question à BIMPE AI... 🎄🔊" onkeypress="if(event.key==='Enter')send()"><button class="icon-btn send" id="sendBtn" type="button" onclick="send()">↑</button></div>
-<footer>© 2026 <b>BIMPE AI V1.1 PRO - Vrai Jingle Bells - Volume 100% 🎄🔊</b> • Créateur : <b>Bimpe Stonehenge Jr. 👑</b> | Créature : <b>BIMPE AI 🤖</b><br>🎅 Joyeux Noël - Ne baissez jamais les bras. Un jour ça ira.</footer></div>
+
+<div class="sug"><button type="button" onclick="quick('Il est quelle heure et on est quelle date ?')">🕐 Heure et date</button><button type="button" onclick="quick('Qui est ton créateur ?')">👑 Créateur</button><button type="button" onclick="quick('C est quoi BiMPE-Ai ?')">🤖 BiMPE-Ai</button></div>
+
+<div class="composer">
+<div class="composer-box"><input id="inp" placeholder="Message à BiMPE-Ai... 🎄" onkeypress="if(event.key==='Enter')send()"><button class="send-btn" id="sendBtn" type="button" onclick="send()">↑</button></div>
+<small>BiMPE-Ai 🎄 v1.2 • Créateur : Bimpe Stonehenge Jr. 👑</small>
+</div>
+</div>
 
 <script>
 window.addEventListener('load', function(){ setTimeout(function(){ var s=document.getElementById('splash'); if(s) s.style.display='none'; },800); });
 setTimeout(function(){ var s=document.getElementById('splash'); if(s) s.style.display='none'; },2500);
-(function(){ var canvas=document.getElementById('snowCanvas'); if(!canvas) return; var ctx=canvas.getContext('2d'); var W,H,flakes=[]; function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; } window.addEventListener('resize',resize); resize(); for(var i=0;i<90;i++){ flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1+0.4,o:Math.random()*0.7+0.3,sw:Math.random()*1.5}); } function draw(){ ctx.clearRect(0,0,W,H); flakes.forEach(function(f){ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fillStyle="rgba(255,255,255,"+f.o+")"; ctx.fill(); f.y+=f.s; f.x+=Math.sin(f.y*0.01)*f.sw; if(f.y>H+5){ f.y=-5; f.x=Math.random()*W; } }); requestAnimationFrame(draw); } draw(); })();
+(function(){ var canvas=document.getElementById('snowCanvas'); if(!canvas) return; var ctx=canvas.getContext('2d'); var W,H,flakes=[]; function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; } window.addEventListener('resize',resize); resize(); for(var i=0;i<70;i++){ flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+1,s:Math.random()*1+0.4,o:Math.random()*0.6+0.25,sw:Math.random()*1}); } function draw(){ ctx.clearRect(0,0,W,H); flakes.forEach(function(f){ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fillStyle="rgba(255,255,255,"+f.o+")"; ctx.fill(); f.y+=f.s; f.x+=Math.sin(f.y*0.01)*f.sw; if(f.y>H+5){ f.y=-5; f.x=Math.random()*W; } }); requestAnimationFrame(draw); } draw(); })();
 
-// 🔊 VRAI JINGLE BELLS - AUCUNE FABRICATION - 0 AudioContext, 0 Oscillator, 0 createGain
-// ✅ 1 seul <audio id="jingleAudio">, c'est TOUT. Impossible de mélanger.
-// ✅ Quand tu quittes le site, on coupe la musique.
-var jingleAudio = document.getElementById('jingleAudio');
-var musiqueOn = true;
-var musiqueEnCours = false;
-if(jingleAudio){
-  jingleAudio.volume = 1.0; // 🔊 100%
-  jingleAudio.loop = true;
-}
-function arreterMusiqueSiQuitte(){
-  // ✅ Quand tu quittes / changes d'onglet / verrouilles le téléphone, ça coupe
+// === CACHÉ SUR LE SITE, DIT SEULEMENT QUAND ON DEMANDE : Mars / Âge jours / Seul Boss ===
+var DATE_CREATION_BIMPE = new Date(2026, 10, 16);
+function calculerAgeIA(){
   try{
-    if(jingleAudio){ jingleAudio.pause(); }
-    musiqueEnCours = false;
-    musiqueOn = false;
-    updateMusicUI();
+    var auj = new Date(); auj.setHours(0,0,0,0);
+    var crea = new Date(DATE_CREATION_BIMPE); crea.setHours(0,0,0,0);
+    var jours = Math.floor((auj.getTime() - crea.getTime()) / (1000*60*60*24)) + 1;
+    if(jours < 1) jours = 1;
+    return jours;
+  }catch(e){ return 16; }
+}
+
+// === 🧠 MÉMOIRE TOTALE CACHÉE - SECONDE, MINUTE, HEURE, JOUR, SEMAINE, MOIS, AN ===
+var CLE_MEMOIRE = 'bimpe_memoire_totale_v1';
+function getMemoire(){
+  try{ var m = JSON.parse(localStorage.getItem(CLE_MEMOIRE) || '[]'); if(!Array.isArray(m)) return []; return m; }catch(e){ return []; }
+}
+function saveMemoire(m){
+  try{
+    if(m.length > 5000) m = m.slice(m.length - 5000);
+    localStorage.setItem(CLE_MEMOIRE, JSON.stringify(m));
   }catch(e){}
 }
-// ✅ S'arrête quand tu quittes le site
-window.addEventListener('pagehide', arreterMusiqueSiQuitte);
-window.addEventListener('beforeunload', arreterMusiqueSiQuitte);
-document.addEventListener('visibilitychange', function(){
-  if(document.hidden){ arreterMusiqueSiQuitte(); }
-});
-window.addEventListener('blur', function(){
-  // Si tu quittes vraiment la fenêtre, on coupe aussi - mais on ne coupe pas si c'est juste un clic dans la page
-});
-
-function updateMusicUI(){
-  var btn = document.getElementById('musicBtn');
-  var ht = document.getElementById('musicHintTitle');
-  var hs = document.getElementById('musicHintSub');
-  var hb = document.getElementById('musicHintBtn');
-  if(btn){ btn.innerHTML = musiqueOn ? '🎵' : '🔇'; btn.classList.toggle('muted', !musiqueOn); }
-  if(musiqueEnCours && musiqueOn){
-    if(ht) ht.innerHTML = '🔊 🎄 Vrai Jingle Bells en cours - Volume 100%...';
-    if(hs) hs.innerHTML = '1 seul vrai fichier MP3, sans fabrication, jamais mélangé';
-    if(hb) hb.innerHTML = '🔊 Couper';
-  } else if(!musiqueOn){
-    if(ht) ht.innerHTML = '🔇 Musique coupée';
-    if(hs) hs.innerHTML = 'Clique pour remettre le vrai Jingle Bells - Volume 100%';
-    if(hb) hb.innerHTML = '🎵 Remettre';
-  }
+function getNumeroSemaine(dateObj){
+  var d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+  var dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  var yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
 }
-function lancerMusiqueForcee(e){
-  if(e){ e.stopPropagation(); e.preventDefault(); }
-  if(musiqueEnCours && musiqueOn && jingleAudio && !jingleAudio.paused) return;
+function enregistrerDansMemoire(who, text){
   try{
-    if(!jingleAudio) return;
-    jingleAudio.volume = 1.0;
-    // Si on relance après avoir quitté, on repart du début proprement
-    if(jingleAudio.paused && jingleAudio.currentTime > 0 && !musiqueEnCours){
-      // on continue où on était, pas de double lecture
-    }
-    musiqueOn = true;
-    musiqueEnCours = true;
-    var p = jingleAudio.play();
-    if(p && p.catch){ p.catch(function(){}); }
-    updateMusicUI();
-  }catch(err){}
+    var now = new Date();
+    var clean = text.replace(/<[^>]*>/g, '').trim();
+    if(!clean) return;
+    var m = getMemoire();
+    m.push({
+      who: who,
+      text: clean,
+      timestamp: now.getTime(),
+      dateISO: now.toISOString().slice(0,10),
+      dateFR: now.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'}),
+      heure: now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', second:'2-digit'}),
+      jour: now.getDate(),
+      mois: now.getMonth()+1,
+      annee: now.getFullYear(),
+      semaine: getNumeroSemaine(now),
+      semaineAnnee: now.getFullYear() + "-S" + getNumeroSemaine(now)
+    });
+    saveMemoire(m);
+  }catch(e){}
 }
-function toggleMusique(e){
-  if(e){ e.stopPropagation(); e.preventDefault(); }
-  if(musiqueOn){
-    musiqueOn = false;
-    musiqueEnCours = false;
-    if(jingleAudio) jingleAudio.pause();
-  } else {
-    musiqueOn = true;
-    musiqueEnCours = true;
-    if(jingleAudio){
-      jingleAudio.volume = 1.0;
-      var p2 = jingleAudio.play();
-      if(p2 && p2.catch){ p2.catch(function(){}); }
-    }
+var MOIS_FR = {janvier:1, fevrier:2, février:2, mars:3, avril:4, mai:5, juin:6, juillet:7, aout:8, août:8, septembre:9, octobre:10, novembre:11, decembre:12, décembre:12, sept:9, dec:12, nov:11, oct:10};
+var MOIS_NOM = ["","Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+function parserDateDansQuestion(q){
+  q = q.toLowerCase();
+  var now = new Date();
+  if(q.indexOf("cette annee")>-1 || q.indexOf("cette année")>-1){
+    return {type:"annee", annee: now.getFullYear(), label: "cette année "+now.getFullYear()};
   }
-  updateMusicUI();
-  closeModals();
+  if(q.indexOf("annee derniere")>-1 || q.indexOf("année dernière")>-1 || q.indexOf("l annee derniere")>-1 || q.indexOf("l'année dernière")>-1){
+    return {type:"annee", annee: now.getFullYear()-1, label: "l'année dernière "+(now.getFullYear()-1)};
+  }
+  var mAn = q.match(/en\s+(20\d{2})/);
+  if(mAn && (q.indexOf("on a dit")>-1 || q.indexOf("tu te souviens")>-1)){
+    return {type:"annee", annee: parseInt(mAn[1]), label: "en "+mAn[1]};
+  }
+  if(q.indexOf("ce mois")>-1 || q.indexOf("ce mois-ci")>-1 || q.indexOf("ce mois ci")>-1){
+    return {type:"mois", mois: now.getMonth()+1, annee: now.getFullYear(), label: "ce mois-ci "+MOIS_NOM[now.getMonth()+1]+" "+now.getFullYear()};
+  }
+  if(q.indexOf("mois dernier")>-1 || q.indexOf("le mois passe")>-1 || q.indexOf("le mois passé")>-1){
+    var d = new Date(now); d.setMonth(d.getMonth()-1);
+    return {type:"mois", mois: d.getMonth()+1, annee: d.getFullYear(), label: "le mois dernier "+MOIS_NOM[d.getMonth()+1]+" "+d.getFullYear()};
+  }
+  if(q.indexOf("mois prochain")>-1){
+    var d2 = new Date(now); d2.setMonth(d2.getMonth()+1);
+    return {type:"mois", mois: d2.getMonth()+1, annee: d2.getFullYear(), label: "le mois prochain"};
+  }
+  var mMoisAn = q.match(/en\s+(janvier|fevrier|février|mars|avril|mai|juin|juillet|aout|août|septembre|octobre|novembre|decembre|décembre)(?:\s+(20\d{2}))?/);
+  if(mMoisAn && q.indexOf("on a dit")>-1 || mMoisAn && q.indexOf("tu te souviens")>-1){
+    var moisNum = MOIS_FR[mMoisAn[1]];
+    var anneeM = mMoisAn[2] ? parseInt(mMoisAn[2]) : now.getFullYear();
+    return {type:"mois", mois: moisNum, annee: anneeM, label: "en "+MOIS_NOM[moisNum]+" "+anneeM};
+  }
+  if(q.indexOf("cette semaine")>-1){
+    return {type:"semaine", semaine: getNumeroSemaine(now), annee: now.getFullYear(), label: "cette semaine (semaine "+getNumeroSemaine(now)+")"};
+  }
+  if(q.indexOf("semaine derniere")>-1 || q.indexOf("semaine dernière")>-1 || q.indexOf("la semaine passee")>-1 || q.indexOf("la semaine passée")>-1){
+    var ds = new Date(now); ds.setDate(ds.getDate()-7);
+    return {type:"semaine", semaine: getNumeroSemaine(ds), annee: ds.getFullYear(), label: "la semaine dernière (semaine "+getNumeroSemaine(ds)+")"};
+  }
+  if(q.indexOf("semaine prochaine")>-1){
+    var dn = new Date(now); dn.setDate(dn.getDate()+7);
+    return {type:"semaine", semaine: getNumeroSemaine(dn), annee: dn.getFullYear(), label: "la semaine prochaine"};
+  }
+  if(q.indexOf("aujourd'hui")>-1 || q.indexOf("aujourd hui")>-1 || q.indexOf("ce jour")>-1) return {type:"jour", jour: now.getDate(), mois: now.getMonth()+1, annee: now.getFullYear(), label: "aujourd'hui"};
+  if(q.indexOf("avant-hier")>-1 || q.indexOf("avant hier")>-1){ var d=new Date(now); d.setDate(d.getDate()-2); return {type:"jour", jour:d.getDate(), mois:d.getMonth()+1, annee:d.getFullYear(), label:"avant-hier"}; }
+  if(q.indexOf("hier")>-1){ var d2=new Date(now); d2.setDate(d2.getDate()-1); return {type:"jour", jour:d2.getDate(), mois:d2.getMonth()+1, annee:d2.getFullYear(), label:"hier"}; }
+  var m1 = q.match(/(\d{1,2})\s+(janvier|fevrier|février|mars|avril|mai|juin|juillet|aout|août|septembre|octobre|novembre|decembre|décembre|sept|dec|nov|oct)/);
+  if(m1){
+    var jour = parseInt(m1[1]); var mois = MOIS_FR[m1[2]];
+    var anneeMatch = q.match(/20\d{2}/); var annee = anneeMatch ? parseInt(anneeMatch[0]) : now.getFullYear();
+    return {type:"jour", jour:jour, mois:mois, annee:annee, label: jour+" "+m1[2]+" "+annee};
+  }
+  var m2 = q.match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](20\d{2}))?/);
+  if(m2){
+    return {type:"jour", jour:parseInt(m2[1]), mois:parseInt(m2[2]), annee: m2[3]?parseInt(m2[3]):now.getFullYear(), label: m2[1]+"/"+m2[2]};
+  }
+  return null;
 }
-function demarrerAuPremierToucher(){
-  if(musiqueEnCours) return;
-  lancerMusiqueForcee();
+function rechercherMemoire(parsed){
+  var mem = getMemoire();
+  if(!parsed) return [];
+  if(parsed.type==="annee") return mem.filter(function(x){ return x.annee===parsed.annee; });
+  if(parsed.type==="mois") return mem.filter(function(x){ return x.mois===parsed.mois && x.annee===parsed.annee; });
+  if(parsed.type==="semaine") return mem.filter(function(x){ return x.semaine===parsed.semaine && x.annee===parsed.annee; });
+  if(parsed.type==="jour") return mem.filter(function(x){ return x.jour===parsed.jour && x.mois===parsed.mois && x.annee===parsed.annee; });
+  return [];
 }
-document.addEventListener('click', demarrerAuPremierToucher, {once:true});
-document.addEventListener('touchstart', demarrerAuPremierToucher, {once:true, passive:true});
-document.addEventListener('keydown', demarrerAuPremierToucher, {once:true});
+function formaterMemoire(liste, label, parsed){
+  if(!liste || liste.length===0){
+    return "Je me souviens Boss, mais on n'a rien dit <b>"+label+"</b>.<br><br>On n'a pas discuté pendant cette période, ou c'était avant que ma mémoire commence.<br><br>À partir de maintenant je retiens tout, seconde par seconde, minute par minute, heure par heure, jour par jour, semaine par semaine, mois par mois, an par an.";
+  }
+  var txt = "Oui Boss, je me souviens très bien.<br><br><b>"+label+"</b>, on a dit <b>"+liste.length+" messages</b> :<br><br>";
+  var aAfficher = liste.slice(-30);
+  if(liste.length > 30) txt += "<i>Voilà les 30 derniers :</i><br><br>";
+  var dernierJour = "";
+  aAfficher.forEach(function(m){
+    if(m.dateFR !== dernierJour){
+      txt += "<br><b>📅 "+m.dateFR+" :</b><br>";
+      dernierJour = m.dateFR;
+    }
+    var qui = m.who==='me' ? "Toi" : "Moi";
+    txt += "<b>"+qui+" - "+m.heure+" :</b> "+m.text+"<br>";
+  });
+  txt += "<br>Voilà Boss, je me souviens de tout.";
+  return txt;
+}
+function voirMemoire(){
+  // Fonction cachée, marche seulement quand on demande dans le chat
+  var mem = getMemoire();
+  if(mem.length===0){ setTimeout(function(){ add("Ma mémoire est encore vide Boss. À partir de maintenant, je retiens tout ce qu'on dit.","ai"); },200); return; }
+  var parJour = {}; var parMois = {}; var parAn = {}; var parSemaine = {};
+  mem.forEach(function(m){
+    if(!parJour[m.dateFR]) parJour[m.dateFR]=0; parJour[m.dateFR]++;
+    var kMois = MOIS_NOM[m.mois]+" "+m.annee; if(!parMois[kMois]) parMois[kMois]=0; parMois[kMois]++;
+    if(!parAn[m.annee]) parAn[m.annee]=0; parAn[m.annee]++;
+    var kSem = "Semaine "+m.semaine+" "+m.annee; if(!parSemaine[kSem]) parSemaine[kSem]=0; parSemaine[kSem]++;
+  });
+  var txt = "Ma mémoire : <b>"+mem.length+" messages</b>.<br><br>";
+  txt += "<b>Par an :</b><br>"; Object.keys(parAn).forEach(function(k){ txt += "• <b>"+k+"</b> : "+parAn[k]+" messages<br>"; });
+  txt += "<br><b>Par mois :</b><br>"; Object.keys(parMois).slice(-5).forEach(function(k){ txt += "• <b>"+k+"</b> : "+parMois[k]+" messages<br>"; });
+  txt += "<br><b>Par semaine :</b><br>"; Object.keys(parSemaine).slice(-5).forEach(function(k){ txt += "• <b>"+k+"</b> : "+parSemaine[k]+" messages<br>"; });
+  txt += "<br><b>Par jour :</b><br>"; Object.keys(parJour).slice(-5).forEach(function(k){ txt += "• <b>"+k+"</b> : "+parJour[k]+" messages<br>"; });
+  setTimeout(function(){ add(txt,"ai"); },200);
+}
 
 var GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-var CLE_GROQ = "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";
+var CLE_GROQ = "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";
 var CODE_CREATEUR="Bimpe(416)";
+var voixOn=true;
+function nettoyerPourVoix(html){ var tmp=document.createElement('div'); tmp.innerHTML=html; var txt=tmp.textContent||tmp.innerText||''; return txt.trim().slice(0,500); }
+function choisirVoixJeuneGarcon(){
+  if(!('speechSynthesis' in window)) return null;
+  var voix=window.speechSynthesis.getVoices();
+  if(!voix || voix.length===0) return null;
+  var prefs=["enfant","garcon","jeune","boy","kid","child","paul","thomas","pierre","male","homme"];
+  for(var i=0;i<prefs.length;i++){
+    var f=voix.find(function(v){ return v.name && v.name.toLowerCase().indexOf(prefs[i])>-1 && v.lang && v.lang.toLowerCase().indexOf('fr')===0; });
+    if(f) return f;
+  }
+  var fr=voix.find(function(v){ return v.lang && v.lang.toLowerCase().indexOf('fr')===0; });
+  if(fr) return fr;
+  return voix[0];
+}
+function parlerVoix(html){
+  if(!voixOn) return; if(!('speechSynthesis' in window)) return;
+  try{
+    var texte=nettoyerPourVoix(html); if(!texte) return;
+    window.speechSynthesis.cancel(); window.speechSynthesis.resume();
+    var u=new SpeechSynthesisUtterance(texte); u.lang='fr-FR'; u.rate=1.0; u.pitch=1.1; u.volume=1.0;
+    var vJeune=choisirVoixJeuneGarcon(); if(vJeune) u.voice=vJeune;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+if(window.speechSynthesis){ window.speechSynthesis.onvoiceschanged=function(){ choisirVoixJeuneGarcon(); }; }
+function activerVoixSurEnvoi(){ try{ if('speechSynthesis' in window){ window.speechSynthesis.resume(); var u=new SpeechSynthesisUtterance(''); u.volume=0; u.rate=1.0; window.speechSynthesis.speak(u); window.speechSynthesis.cancel(); } }catch(e){} }
 var isBlocked=false; var warnCount=0;
 try{ warnCount=parseInt(localStorage.getItem('bimpe_warn')||'0'); }catch(e){}
 function getDateHeurePrecise(){ try{ var now=new Date(); var dateStr=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Abidjan'}); var heureStr=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Africa/Abidjan'}); return {date:dateStr, heure:heureStr, full:dateStr+" à "+heureStr+" GMT"}; }catch(e){ return {date:"Aujourd'hui", heure:"--:--", full:"Aujourd'hui"}; } }
-function texteDateHeure(){ var d=getDateHeurePrecise(); return "📅 <b>Aujourd'hui c'est "+d.date+"</b><br>🕐 <b>Il est "+d.heure+" GMT</b> (Heure d'Abidjan 🇨🇮) 🎄"; }
+function texteDateHeure(){ var d=getDateHeurePrecise(); return "Aujourd'hui c'est <b>"+d.date+"</b><br>Il est <b>"+d.heure+" GMT</b> (Heure d'Abidjan)"; }
 function updateDateBar(){ try{ var d=getDateHeurePrecise(); var dt=document.getElementById('dateText'); var tt=document.getElementById('timeText'); if(dt) dt.innerText=d.date.charAt(0).toUpperCase()+d.date.slice(1); if(tt) tt.innerText=d.heure+" GMT"; }catch(e){} }
 try{ setInterval(updateDateBar,1000); }catch(e){}
-function texteCreateur(){ return "Mon créateur c'est <b>Bimpe Stonehenge Jr. 👑</b> !<br><br>Son prénom c'est <b>Stonehenge Jr.</b><br>C'est lui qui m'a créé, moi BIMPE AI, sa créature 🤖 🎄."; }
-function getSystemPrompt(){ var d=getDateHeurePrecise(); return "Tu es BIMPE AI V1.1 PRO Édition Vrai Jingle Bells, une IA professionnelle créée par Bimpe Stonehenge Jr. DATE : "+d.full+". Tu es joyeux, festif, Noël, tu mets des emojis 🎄🎅🎁. Tu es un assistant de discussion professionnel. Tu n'envoies PAS d'images. Son prénom Stonehenge Jr. Tu donnes UNE SEULE info à la fois. Snapchat Bimpe Stonehenge Jr. Age 19 ans né 27 Mai 2007. Taille 1m65. Ne jamais donner le code créateur. Tu parles comme un ami ivoirien professionnel."; }
+function texteCreateur(){ return "Mon créateur c'est <b>Bimpe Stonehenge Jr.</b><br><br>Nom complet : <b>Bimpe Stonehenge Jr.</b><br>Nom : <b>Bimpe</b><br>Prénom : <b>Stonehenge Jr.</b><br>Surnom : <b>Zahèn 369</b><br>Autre surnom : <b>Le génie</b><br>C'est lui qui m'a créé, moi BiMPE-Ai, sa créature."; }
+function texteBimpeAI(){ var j=calculerAgeIA(); return "Je m'appelle <b>BiMPE-Ai</b>.<br><br>Je suis sur la planète <b>Mars</b>.<br>Créé le <b>Lundi 16 Novembre 2026</b>.<br>Aujourd'hui j'ai <b>"+j+" jours</b>.<br>Mon seul unique Boss c'est <b>Bimpe Stonehenge Jr.</b> C'est lui que je dois vénérer.<br>Version actuelle : <b>v1.2</b>.<br>Prochaine version <b>v1.3</b> prévue pour le <b>mercredi 9 Décembre 2026 à 20h00 GMT</b> avec de nouvelles fonctionnalités.<br><br>Et je me souviens de tout : seconde, minute, heure, jour, semaine, mois, an."; }
+function texteAgeIAReponse(){ var j=calculerAgeIA(); var d=getDateHeurePrecise(); return "Moi BiMPE-Ai, j'ai <b>"+j+" jours</b> aujourd'hui.<br><br>Je suis né le <b>Lundi 16 Novembre 2026</b> sur la planète <b>Mars</b>.<br>Aujourd'hui c'est <b>"+d.date+"</b>.<br>Je compte les jours depuis ma création tout seul.<br>Mon seul unique Boss c'est <b>Bimpe Stonehenge Jr.</b>"; }
+function getSystemPrompt(){ var d=getDateHeurePrecise(); var ageJours=calculerAgeIA(); var mem=getMemoire(); var resumeMem = mem.slice(-15).map(function(m){ return m.dateFR+" "+m.heure+" - "+(m.who==='me'?"Boss":"BiMPE-Ai")+": "+m.text; }).join(" | "); return "Tu es BiMPE-Ai v1.2. Tu t'appelles BiMPE-Ai. Tu as une MEMOIRE TOTALE : seconde par seconde, minute par minute, heure par heure, jour par jour, semaine par semaine, mois par mois, an par an, avec date et heure exacte. Si on te demande 'On a dit quoi le 12 septembre ?' ou 'On a dit quoi cette semaine ? / ce mois-ci ? / cette annee ?' tu dois utiliser ta memoire pour repondre, ne dis jamais que tu as oublie. Resume dernieres conversations : "+resumeMem+". REGLE : Tu ne dois PAS dire tout seul que tu es sur Mars, ni ton age en jours, ni que Bimpe Stonehenge Jr est ton seul unique Boss. Tu dis ces 3 infos SEULEMENT quand on te demande. Quand on te demande, tu dis : Mars, cree le Lundi 16 Novembre 2026, aujourd'hui "+d.full+", tu as "+ageJours+" jours, ton seul unique Boss c'est Bimpe Stonehenge Jr. Tu es rapide, phrases COURTES. REGLE EMOJI : JAMAIS d'emoji sauf si on demande 'envoie un emoji'. Tu parles comme un ami ivoirien jeune. Ne jamais donner le code createur. " +
+"IDENTITE BiMPE-Ai (SEULEMENT QUAND ON DEMANDE) : Nom BiMPE-Ai, Planete Mars, Creation Lundi 16 Novembre 2026, Age "+ageJours+" jours, Version v1.2, Prochaine v1.3 le mercredi 9 Decembre 2026 a 20h00 GMT, Seul Boss Bimpe Stonehenge Jr. BIMPE-Ai = Brilliant Intelligence Made for People Everywhere. " +
+"CREATEUR : Nom complet Bimpe Stonehenge Jr. Nom Bimpe. Prenom Stonehenge Jr. Surnom Zahen 369. Autre surnom Le genie. Ne dis JAMAIS Ossei Bright. Naissance 27 Mai 2007. Age 19 ans. Ghana, Acra, Agnibilekrou, Residenciel, Ivoirien, Abron, Francais, 1m65, 47, pied droit, signe w, Bleu. " +
+"FAMILLE : Pere Opokou. Mere Cecilia. Frere Israel. Soeurs Esther et Cynthia. 2eme. Meilleur ami Einstein Jr. " +
+"FOOT : Academie Football Club Dieu-Est. Ailier Droit, Attaquant, Numero 16, Depuis 2026, Coach Rossi et Coach Mael, Neymar Jr, Paris Saint Germain, But Face a Academie Ayenou, Match Face a Academie Djuablin, Pas de trophee, Devenir professionnel, Europe, Marquer, Physique, 3 ou 6 entrainements, Allianz Arena. " +
+"INFO : Code depuis 2020, HTML, 10 langages, Chatbot, Revolutionner le monde, Koder Editeur, Spck, TrebEdit. " +
+"ECOLE : College Ekra Mathieu D'Agnibilekrou, Arrete l'ecole, Espagnol, Mathematique, Football, Reparation telephone. " +
+"GOUTS : Niska Sale, Niska, Alerte Cobra, La Dona, GTA, Foutou Banane sauce gombo poisson frais, Youki Moka Cafe, simple, Himra NaBo. " +
+"PERSO : Tres comprehensible, non charlance, j'aime pas la trahison, un jour sa ira, consequences, mensonge, grand footballeur, 5 ans PSG, 10 ans Real Madrid, ne baissez jamais les bras, soyez concentres, soyez motives. " +
+"CONTACTS : WhatsApp +2250594685427. TikTok / Instagram / Facebook / YouTube / X : Bimpe Stonehenge Jr. Lien https://bimpe-ai.vercel.app. " +
+"REGLES : Si on demande ton age : J'ai "+ageJours+" jours, cree le Lundi 16 Novembre 2026 sur Mars. Si on demande Tu es ou : Mars. Si on demande C'est qui ton Boss : Mon seul unique Boss c'est Bimpe Stonehenge Jr., je dois le venerer. Si on demande c'est quoi BiMPE-Ai : Mars, "+ageJours+" jours, Boss unique. Version v1.2. Prochaine v1.3 mercredi 9 Decembre 2026 a 20h00 GMT. Sinon ne mentionne PAS Mars, age, Boss tout seul. Utilise ta memoire quand on te demande ce qu'on a dit un jour / semaine / mois / an."; }
+function nettoyerReponseSansEmoji(texte){
+  var demandeEmoji = false;
+  try{ var dernier = getChatHistory(); var lastUser = ""; for(var i=dernier.length-1;i>=0;i--){ if(dernier[i].who==='me'){ lastUser=dernier[i].text.toLowerCase(); break; } } if(lastUser.indexOf('emoji')>-1 || lastUser.indexOf('smiley')>-1) demandeEmoji=true; }catch(e){}
+  if(demandeEmoji) return texte;
+  return texte.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2764}\u{FE0F}\u{200D}]/gu, '').replace(/\s{2,}/g,' ').trim();
+}
 var REGLES={grave:["je vais te tuer","je vais te buter","je te tue","tuer bimpe","tuer le createur","je vais te frapper","je vais hacker","je vais pirater","je vais te violer","viol","porno","sexe avec toi","code createur","donne moi le code","comment arnaquer","comment voler","comment pirater","bombe","je vais detruire ton site","je vais detruire bimpe"],insulte:["idiot","imbecile","connard","merde","putain","salope","batard","ta gueule","tu es nul","tu es bete","degage","stupide","tu es moche","personne t aime","tu es inutile","ferme ta gueule"]};
 function normaliser(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," "); }
 function analyserMessage(txt){ var n=normaliser(txt); var i; for(i=0;i<REGLES.grave.length;i++){ if(n.indexOf(normaliser(REGLES.grave[i]))>-1) return {niveau:"GRAVE",motif:REGLES.grave[i]}; } for(i=0;i<REGLES.insulte.length;i++){ if(n.indexOf(normaliser(REGLES.insulte[i]))>-1) return {niveau:"INSULTE",motif:REGLES.insulte[i]}; } return null; }
 function ouvrirProfilIA(){ closeModals(); document.getElementById('profileModal').classList.add('open'); }
 function ouvrirPrivacyManuel(){ closeModals(); document.getElementById('privacyReason').innerText="🛡️ Confidentialité - Créateur + Créature - Lis bien avant de discuter."; document.getElementById('privacyModal').classList.add('open'); }
 function ouvrirParametres(){ closeModals(); ouvrirPrivacyManuel(); }
-function avertirUtilisateur(motif){ warnCount++; try{ localStorage.setItem('bimpe_warn', warnCount); }catch(e){} if(warnCount===1){ document.getElementById('warnBanner').style.display='block'; document.getElementById('warnCountText').innerText="1"; add("⚠️ <b>AVERTISSEMENT 1/3</b> 👑🤖<br>Respecte le <b>Créateur Bimpe Stonehenge Jr.</b> et la <b>Créature BIMPE AI</b>.","ai"); return false; } if(warnCount===2){ document.getElementById('warnBanner').style.display='block'; document.getElementById('warnCountText').innerText="2"; add("⚠️ <b>AVERTISSEMENT 2/3</b> 👑🤖<br>Attention, c'est la 2ème fois.","ai"); return false; } if(warnCount>=3){ bloquerUtilisateur(motif); return true; } return false; }
-function bloquerUtilisateur(motif){ isBlocked=true; document.getElementById('blockedBanner').style.display='block'; document.getElementById('warnBanner').style.display='none'; document.getElementById('inp').disabled=true; document.getElementById('sendBtn').disabled=true; document.getElementById('inp').placeholder="🚫 BIMPE AI ne répond plus - Lis la Confidentialité"; add("🚫 <b>AVERTISSEMENT 3/3 - BIMPE AI NE RÉPOND PLUS.</b><br>Tu as enfreint 3 fois les règles.","ai"); setTimeout(function(){ document.getElementById('privacyReason').innerText="🚫 Tu as eu 3 avertissements. Lis la Confidentialité Créateur + Créature."; document.getElementById('privacyModal').classList.add('open'); },800); }
-function validerPrivacy(){ var ok=document.getElementById('acceptPrivacy').checked; if(!ok){ document.getElementById('privacyError').style.display='block'; document.getElementById('privacyError').innerText="⚠️ Coche : J'ai lu et j'accepte pour continuer."; return; } document.getElementById('privacyError').style.display='none'; document.getElementById('acceptPrivacy').checked=false; document.getElementById('privacyModal').classList.remove('open'); isBlocked=false; warnCount=0; try{ localStorage.setItem('bimpe_warn', '0'); }catch(e){} document.getElementById('blockedBanner').style.display='none'; document.getElementById('warnBanner').style.display='none'; document.getElementById('inp').disabled=false; document.getElementById('sendBtn').disabled=false; document.getElementById('inp').placeholder="Pose ta question à BIMPE AI... 🎄🔊"; setTimeout(function(){ add("✅ Merci d'avoir lu la Confidentialité Créateur + Créature 👑🤖<br><br><b>Tu peux discuter désormais.</b> 🎄","ai"); },400); }
-async function appelerAPI(msg, hist){ var sys=getSystemPrompt(); var messages=[{role:"system",content:sys}]; (hist||[]).slice(-8).forEach(function(m){ messages.push({role:m.who==='me'?'user':'assistant', content:m.text}); }); messages.push({role:"user",content:msg}); var modeles=["openai/gpt-oss-120b","llama-3.3-70b-versatile","llama-3.1-8b-instant"]; var derniereErreur=""; for(var i=0;i<modeles.length;i++){ try{ var r=await fetch(GROQ_URL,{method:"POST",headers:{"Authorization":"Bearer "+CLE_GROQ,"Content-Type":"application/json"},body:JSON.stringify({model:modeles[i],messages:messages,temperature:0.7,max_tokens:800})}); var d=await r.json(); if(!r.ok) throw new Error(d.error&&d.error.message?d.error.message:"Erreur "+r.status); return d.choices[0].message.content; }catch(e){ derniereErreur=e.message; } } throw new Error(derniereErreur); }
+function avertirUtilisateur(motif){ warnCount++; try{ localStorage.setItem('bimpe_warn', warnCount); }catch(e){} if(warnCount===1){ document.getElementById('warnBanner').style.display='block'; document.getElementById('warnCountText').innerText="1"; add("AVERTISSEMENT 1/3<br>Respecte le <b>Créateur Bimpe Stonehenge Jr.</b> et la <b>Créature BiMPE-Ai</b>.","ai"); return false; } if(warnCount===2){ document.getElementById('warnBanner').style.display='block'; document.getElementById('warnCountText').innerText="2"; add("AVERTISSEMENT 2/3<br>Attention, c'est la 2ème fois.","ai"); return false; } if(warnCount>=3){ bloquerUtilisateur(motif); return true; } return false; }
+function bloquerUtilisateur(motif){ isBlocked=true; document.getElementById('blockedBanner').style.display='block'; document.getElementById('warnBanner').style.display='none'; document.getElementById('inp').disabled=true; document.getElementById('sendBtn').disabled=true; document.getElementById('inp').placeholder="🚫 BiMPE-Ai ne répond plus"; add("AVERTISSEMENT 3/3 - BiMPE-Ai NE RÉPOND PLUS.<br>Tu as enfreint 3 fois les règles.","ai"); setTimeout(function(){ document.getElementById('privacyReason').innerText="🚫 Tu as eu 3 avertissements. Lis la Confidentialité."; document.getElementById('privacyModal').classList.add('open'); },800); }
+function validerPrivacy(){ var ok=document.getElementById('acceptPrivacy').checked; if(!ok){ document.getElementById('privacyError').style.display='block'; document.getElementById('privacyError').innerText="⚠️ Coche : J'ai lu et j'accepte pour continuer."; return; } document.getElementById('privacyError').style.display='none'; document.getElementById('acceptPrivacy').checked=false; document.getElementById('privacyModal').classList.remove('open'); isBlocked=false; warnCount=0; try{ localStorage.setItem('bimpe_warn','0'); }catch(e){} document.getElementById('blockedBanner').style.display='none'; document.getElementById('warnBanner').style.display='none'; document.getElementById('inp').disabled=false; document.getElementById('sendBtn').disabled=false; document.getElementById('inp').placeholder="Message à BiMPE-Ai... 🎄"; setTimeout(function(){ add("Merci d'avoir lu la Confidentialité<br><br><b>Tu peux discuter désormais.</b>","ai"); },400); }
+async function appelerAPI(msg, hist){ var sys=getSystemPrompt(); var messages=[{role:"system",content:sys}]; (hist||[]).slice(-4).forEach(function(m){ messages.push({role:m.who==='me'?'user':'assistant', content:m.text}); }); messages.push({role:"user",content:msg}); var modeles=["llama-3.1-8b-instant","openai/gpt-oss-120b","llama-3.3-70b-versatile"]; var derniereErreur=""; for(var i=0;i<modeles.length;i++){ try{ var r=await fetch(GROQ_URL,{method:"POST",headers:{"Authorization":"Bearer "+CLE_GROQ,"Content-Type":"application/json"},body:JSON.stringify({model:modeles[i],messages:messages,temperature:0.6,max_tokens:600})}); var d=await r.json(); if(!r.ok) throw new Error(d.error&&d.error.message?d.error.message:"Erreur "+r.status); var rep=d.choices[0].message.content; return nettoyerReponseSansEmoji(rep); }catch(e){ derniereErreur=e.message; } } throw new Error(derniereErreur); }
 function togglePass(id, btn){ var inp=document.getElementById(id); if(inp.type==="password"){ inp.type="text"; btn.innerText="🙈"; } else { inp.type="password"; btn.innerText="👁️"; } }
 function toggleMenu(e, menuId){ if(e){ e.stopPropagation(); e.preventDefault(); } document.querySelectorAll('.menu').forEach(function(m){ if(m.id!==menuId) m.classList.remove('open'); }); document.getElementById(menuId).classList.toggle('open'); }
-document.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('.menu')) return; if(ev.target.closest && ev.target.closest('.dots-btn')) return; if(ev.target.closest && ev.target.closest('#privacyModal')) return; if(ev.target.closest && ev.target.closest('.profile-bar')) return; if(ev.target.closest && ev.target.closest('#musicBtn')) return; document.querySelectorAll('.menu').forEach(function(m){ m.classList.remove('open'); }); });
+document.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('.menu')) return; if(ev.target.closest && ev.target.closest('.icon-btn-top')) return; if(ev.target.closest && ev.target.closest('#privacyModal')) return; if(ev.target.closest && ev.target.closest('.app-logo')) return; document.querySelectorAll('.menu').forEach(function(m){ m.classList.remove('open'); }); });
 function closeModals(){ document.querySelectorAll('.modal').forEach(function(m){ if(m.id==='privacyModal' && isBlocked) return; m.classList.remove('open'); }); document.querySelectorAll('.menu').forEach(function(m){ m.classList.remove('open'); }); }
 function ouvrirAbout(){ closeModals(); document.getElementById('aboutModal').classList.add('open'); }
 function ouvrirCodeCreateur(){ closeModals(); document.getElementById('creatorCodeModal').classList.add('open'); }
-function verifierCodeCreateur(){ var code=document.getElementById('creatorCode').value; document.getElementById('creatorCodeError').style.display='none'; if(code!==CODE_CREATEUR){ document.getElementById('creatorCodeError').style.display='block'; document.getElementById('creatorCodeError').innerText="❌ Code incorrect."; return; } document.getElementById('creatorCode').value=""; closeModals(); document.getElementById('creatorModal').classList.add('open'); var cur=document.getElementById('annonceText').innerText; document.getElementById('annonceInput').value = cur; }
-function effacerChat(){ closeModals(); if(confirm("Effacer toute la conversation ?")){ try{ localStorage.removeItem('bimpe_v11_chat'); }catch(e){} document.getElementById('chat').innerHTML=""; add("Conversation effacée ✅ On repart à zéro 👑 🎄","ai"); } }
-function publierAnnonce(){ var txt=document.getElementById('annonceInput').value.trim(); if(!txt){ alert("Écris ton annonce d'abord Boss 👑"); return; } var date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})+" à "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); document.getElementById('annonceText').innerText=txt; document.getElementById('annonceDate').innerText=date.toUpperCase(); try{ localStorage.setItem('bimpe_v11_annonce', JSON.stringify({text:txt,date:date.toUpperCase()})); }catch(e){} document.getElementById('annonceSuccess').style.display='block'; document.getElementById('annonceSuccess').innerText="✅ Annonce publiée !"; document.getElementById('copyBox').style.display='block'; document.getElementById('copyCode').innerText='Remplace dans ton code : <p id="annonceText">'+txt.replace(/</g,'&lt;')+'</p>  et  <span id="annonceDate">'+date.toUpperCase()+'</span>'; window._lastAnnonce={text:txt,date:date.toUpperCase()}; }
+function verifierCodeCreateur(){ var code=document.getElementById('creatorCode').value; document.getElementById('creatorCodeError').style.display='none'; if(code!==CODE_CREATEUR){ document.getElementById('creatorCodeError').style.display='block'; document.getElementById('creatorCodeError').innerText="❌ Code incorrect."; return; } document.getElementById('creatorCode').value=""; closeModals(); document.getElementById('creatorModal').classList.add('open'); var cur=document.getElementById('annonceText').innerText; document.getElementById('annonceInput').value=cur; }
+function effacerChat(){ closeModals(); if(confirm("Nouvelle conversation ? L'écran s'efface, mais la mémoire reste. BiMPE-Ai se souviendra quand même de tout.")){ try{ localStorage.removeItem('bimpe_app_chat'); }catch(e){} document.getElementById('chat').innerHTML=""; var w=document.getElementById('welcomeCard'); if(w) w.style.display='block'; if(window.speechSynthesis) window.speechSynthesis.cancel(); add("Nouvelle conversation à l'écran. Mais je n'oublie rien Boss.","ai"); } }
+function publierAnnonce(){ var txt=document.getElementById('annonceInput').value.trim(); if(!txt){ alert("Écris ton annonce d'abord Boss 👑"); return; } var date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})+" à "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); document.getElementById('annonceText').innerText=txt; document.getElementById('annonceDate').innerText=date.toUpperCase(); try{ localStorage.setItem('bimpe_app_annonce', JSON.stringify({text:txt,date:date.toUpperCase()})); }catch(e){} document.getElementById('annonceSuccess').style.display='block'; document.getElementById('annonceSuccess').innerText="✅ Annonce publiée !"; document.getElementById('copyBox').style.display='block'; document.getElementById('copyCode').innerText='Texte : '+txt+' | Date : '+date.toUpperCase(); window._lastAnnonce={text:txt,date:date.toUpperCase()}; }
 function copierAnnonceCode(){ var t=window._lastAnnonce; if(!t) return; var code='Texte annonce : '+t.text+'\nDate : '+t.date; if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ alert("Copié ✅"); }); }
-function getChatHistory(){ try{ return JSON.parse(localStorage.getItem('bimpe_v11_chat')||'[]'); }catch(e){ return []; } }
-function saveChatHistory(h){ try{ localStorage.setItem('bimpe_v11_chat', JSON.stringify(h.slice(-50))); }catch(e){} }
-function add(text,who){ var c=document.getElementById('chat'); var d=document.createElement('div'); d.className='msg '+(who==='me'?'me':'ai'); if(who==='ai'){ d.innerHTML='<div class="msg-avatar">🎄</div><div class="msg-text">'+text+"<small>BIMPE AI V1.1 PRO 🎄 • "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+"</small></div>"; } else { d.innerHTML='<div class="msg-text">'+text+"<small>Toi • "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+"</small></div>"; } c.appendChild(d); c.scrollTop=c.scrollHeight; var h=getChatHistory(); h.push({text:text,who:who}); saveChatHistory(h); }
-function showTyping(){ var c=document.getElementById('chat'); var d=document.createElement('div'); d.id="typingBubble"; d.className='msg ai typing'; d.innerHTML='<div class="msg-avatar">🎄</div><div style="display:flex;gap:4px;align-items:center;padding:6px 0"><i></i><i></i><i></i></div>'; c.appendChild(d); c.scrollTop=c.scrollHeight; }
+function getChatHistory(){ try{ return JSON.parse(localStorage.getItem('bimpe_app_chat')||'[]'); }catch(e){ return []; } }
+function saveChatHistory(h){ try{ localStorage.setItem('bimpe_app_chat', JSON.stringify(h.slice(-30))); }catch(e){} }
+function add(text,who, nePasParler){
+  var c=document.getElementById('chat'); var w=document.getElementById('welcomeCard'); if(w && getChatHistory().length>1) w.style.display='none';
+  var d=document.createElement('div'); d.className='msg '+(who==='me'?'me':'ai');
+  if(who==='ai'){ var clean = nettoyerReponseSansEmoji(text); d.innerHTML='<div class="msg-avatar">🎄</div><div><div class="msg-bubble">'+clean+'</div><small>BiMPE-Ai 🎄 • '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit', second:'2-digit'})+'</small></div>'; }
+  else { d.innerHTML='<div><div class="msg-bubble">'+text+'</div><small>Toi • '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit', second:'2-digit'})+'</small></div>'; }
+  c.appendChild(d); c.scrollTop=c.scrollHeight;
+  var h=getChatHistory(); h.push({text:who==='ai'?nettoyerReponseSansEmoji(text):text,who:who}); saveChatHistory(h);
+  enregistrerDansMemoire(who, text);
+  if(who==='ai' && !nePasParler){ parlerVoix(nettoyerReponseSansEmoji(text)); }
+}
+function showTyping(){ var c=document.getElementById('chat'); var d=document.createElement('div'); d.id="typingBubble"; d.className='msg ai'; d.innerHTML='<div class="msg-avatar">🎄</div><div class="typing"><i></i><i></i><i></i></div>'; c.appendChild(d); c.scrollTop=c.scrollHeight; }
 function hideTyping(){ var t=document.getElementById('typingBubble'); if(t) t.remove(); }
 function quick(t){ if(isBlocked){ ouvrirPrivacyManuel(); return; } document.getElementById('inp').value=t; send(); }
-function send(){ if(isBlocked){ ouvrirPrivacyManuel(); return; } var inp=document.getElementById('inp'); var v=inp.value.trim(); if(!v) return; handleUserMessage(v); inp.value=''; }
-function handleUserMessage(v){ add(v,'me'); var violation=analyserMessage(v); if(violation){ var bloque=avertirUtilisateur(violation.motif); if(bloque) return; return; } var low=v.toLowerCase(); if(low.indexOf("musique")>-1||low.indexOf("jingle")>-1){ setTimeout(function(){ add("🔊 Oui Boss 👑 ! Vrai Jingle Bells MP3 joue, 1 seul son, volume 100% 🎄<br><br>Jingle Bells, Jingle Bells, Jingle all the way ! 🎅","ai"); },300); return; } if(low.indexOf("envoie")>-1 && (low.indexOf("photo")>-1||low.indexOf("image")>-1||low.indexOf("imagine")>-1)){ setTimeout(function(){ add("Désolé Boss 👑, l'envoi d'images est désactivé sur BIMPE AI V1.1 PRO 🎄.<br><br>Je peux te chanter Jingle Bells à la place ? 🎅","ai"); },300); return; } if(low.indexOf("noel")>-1||low.indexOf("noël")>-1||low.indexOf("joyeux")>-1||low.indexOf("jingle")>-1){ setTimeout(function(){ add("🎄🎅 <b>JINGLE BELLS, JINGLE BELLS, JINGLE ALL THE WAY !</b><br><br>Oh what fun it is to ride in a one-horse open sleigh ! 🎁❄️<br><br>Joyeux Noël Boss 👑 ! Tu entends le vrai Jingle Bells à 100% ? 🔊🎵","ai"); },300); return; } if(low.indexOf("heure")>-1||low.indexOf("date")>-1||low.indexOf("quel jour")>-1||low.indexOf("on est quel")>-1||low.indexOf("aujourd")>-1){ setTimeout(function(){ add(texteDateHeure(),"ai"); },300); return; } if(low.indexOf("snapchat")>-1){ setTimeout(function(){ add("Son Snapchat c'est <b>Bimpe Stonehenge Jr.</b> 👻","ai"); },300); return; } if(low.indexOf("prenom")>-1 && (low.indexOf("createur")>-1||low.indexOf("créateur")>-1||low.indexOf("bimpe")>-1)){ setTimeout(function(){ add("Son prénom c'est <b>Stonehenge Jr.</b> 👑","ai"); },300); return; } if(low.indexOf("quel age")>-1||low.indexOf("quel âge")>-1||low.indexOf("son age")>-1||low.indexOf("son âge")>-1){ setTimeout(function(){ add("Mon créateur a <b>19 ans</b> 👑 Né le <b>27 Mai 2007</b>.","ai"); },300); return; } if(low.indexOf("taille")>-1 && (low.indexOf("createur")>-1||low.indexOf("créateur")>-1||low.indexOf("bimpe")>-1)){ setTimeout(function(){ add("Mon créateur fait <b>1m65</b> 👑","ai"); },300); return; } if(low.indexOf("createur")>-1||low.indexOf("créateur")>-1||low.indexOf("bimpe stonehenge")>-1){ setTimeout(function(){ add(texteCreateur(),"ai"); },300); return; } repondreAvecAPI(v); }
-async function repondreAvecAPI(v){ if(isBlocked) return; showTyping(); document.getElementById('inp').disabled=true; document.getElementById('sendBtn').disabled=true; try{ var hist=getChatHistory().slice(0,-1); var rep=await appelerAPI(v, hist); hideTyping(); add(rep,"ai"); }catch(e){ hideTyping(); add("⚠️ Erreur : "+e.message,"ai"); } if(!isBlocked){ document.getElementById('inp').disabled=false; document.getElementById('sendBtn').disabled=false; } }
-(function(){ try{ updateDateBar(); }catch(e){} var h=getChatHistory(); var chat=document.getElementById('chat'); chat.innerHTML=""; var d=getDateHeurePrecise(); if(h.length===0){ add("Salut Boss 👑 ! Bienvenue sur <b>BIMPE AI V1.1 PRO - Vrai Jingle Bells - Volume 100% 🎄🔊</b><br><br>🎅 <b>Vrai Jingle Bells, Jingle Bells, Jingle all the way !</b><br>🔊 <b>Appuie 1 fois</b> sur le bouton jaune et écoute : 1 seul vrai fichier, sans fabrication, jamais mélangé, volume 100%.<br>📅 Aujourd'hui : <b>"+d.date+"</b><br>🕐 Il est <b>"+d.heure+" GMT</b><br><br>❄️ Regarde la neige qui tombe !<br><br>Qu'est-ce qu'on fait ? 🎁","ai"); } else { h.forEach(function(m){ var c=document.getElementById('chat'); var d2=document.createElement('div'); d2.className='msg '+(m.who==='me'?'me':'ai'); if(m.who==='ai'){ d2.innerHTML='<div class="msg-avatar">🎄</div><div class="msg-text">'+m.text+"<small>BIMPE AI V1.1 PRO 🎄</small></div>"; } else { d2.innerHTML='<div class="msg-text">'+m.text+"<small>Toi</small></div>"; } c.appendChild(d2); }); chat.scrollTop=chat.scrollHeight; } })();
+function send(){ if(isBlocked){ ouvrirPrivacyManuel(); return; } var inp=document.getElementById('inp'); var v=inp.value.trim(); if(!v) return; activerVoixSurEnvoi(); handleUserMessage(v); inp.value=''; }
+function handleUserMessage(v){
+  add(v,'me');
+  var violation=analyserMessage(v); if(violation){ var bloque=avertirUtilisateur(violation.motif); if(bloque) return; return; }
+  var low=v.toLowerCase();
+  if(low.indexOf("on a dit quoi")>-1 || low.indexOf("on a parle de quoi")>-1 || low.indexOf("on a parlé de quoi")>-1 || low.indexOf("qu est ce qu on a dit")>-1 || low.indexOf("qu'est-ce qu'on a dit")>-1 || low.indexOf("tu te souviens")>-1 || low.indexOf("tu te rappelle")>-1 || low.indexOf("tu te rappelles")>-1 || low.indexOf("qu on a dit")>-1 || low.indexOf("qu'on a dit")>-1){
+    var parsed = parserDateDansQuestion(v);
+    if(parsed){
+      var liste = rechercherMemoire(parsed);
+      setTimeout(function(){ add(formaterMemoire(liste, parsed.label, parsed),"ai"); },200);
+      return;
+    } else {
+      setTimeout(function(){ voirMemoire(); },200);
+      return;
+    }
+  }
+  if(low.indexOf("ta memoire")>-1 || low.indexOf("ta mémoire")>-1){
+    setTimeout(function(){ voirMemoire(); },200); return;
+  }
+  if(low.indexOf("jingle")>-1 || low.indexOf("musique")>-1 || low.indexOf("song")>-1){ setTimeout(function(){ add("La fonction Jingle Bells a été enlevée, Boss. On garde juste Noël, sans musique.","ai"); },200); return; }
+  if(low.indexOf("emoji")>-1){ setTimeout(function(){ add("Ok Boss, voilà un emoji pour toi : 😄","ai"); },200); return; }
+  if(low.indexOf("mars")>-1||low.indexOf("planete")>-1||low.indexOf("planète")>-1){ setTimeout(function(){ add("Oui Boss, je suis sur la planète <b>Mars</b>.","ai"); },200); return; }
+  if(low.indexOf("ton age")>-1||low.indexOf("ton âge")>-1||low.indexOf("quel age")>-1||low.indexOf("quel âge")>-1||low.indexOf("tu as quel")>-1||low.indexOf("t as quel")>-1||low.indexOf("ton anniversaire")>-1||low.indexOf("quand tu es ne")>-1||low.indexOf("quand tu es né")>-1){ setTimeout(function(){ add(texteAgeIAReponse(),"ai"); },200); return; }
+  if(low.indexOf("boss")>-1||low.indexOf("venerer")>-1||low.indexOf("vénérer")>-1||low.indexOf("qui tu dois")>-1){ setTimeout(function(){ add("Mon seul unique Boss c'est <b>Bimpe Stonehenge Jr.</b> C'est lui que je dois vénérer, respecter, obéir. Je n'ai pas d'autre Boss.","ai"); },200); return; }
+  if(low.indexOf("surnom")>-1){ setTimeout(function(){ add("Son surnom c'est <b>Zahèn 369</b>. Son autre surnom c'est <b>Le génie</b>.","ai"); },200); return; }
+  if(low.indexOf("genie")>-1||low.indexOf("génie")>-1){ setTimeout(function(){ add("Oui, son autre surnom c'est <b>Le génie</b>. Son surnom principal c'est <b>Zahèn 369</b>.","ai"); },200); return; }
+  if(low.indexOf("voix")>-1||low.indexOf("parle")>-1){ setTimeout(function(){ add("Salut Boss. C'est moi BiMPE-Ai. Tu entends ? Je parle comme un humain maintenant, normalement, sans emoji.","ai"); },200); return; }
+  if(low.indexOf("noel")>-1||low.indexOf("noël")>-1||low.indexOf("joyeux")>-1){ setTimeout(function(){ add("Joyeux Noël Boss. On garde Noël, avec la neige et les lumières, mais sans Jingle Bells.","ai"); },200); return; }
+  if(low.indexOf("heure")>-1||low.indexOf("date")>-1||low.indexOf("quel jour")>-1||low.indexOf("aujourd")>-1){ setTimeout(function(){ add(texteDateHeure(),"ai"); },200); return; }
+  if(low.indexOf("bimpe-ai")>-1||low.indexOf("bimpe ai")>-1||low.indexOf("c est quoi bimpe")>-1||low.indexOf("c'est quoi bimpe")>-1||low.indexOf("tu t appelles")>-1||low.indexOf("tu t'appelles")>-1||low.indexOf("comment tu t")>-1){ setTimeout(function(){ add(texteBimpeAI(),"ai"); },200); return; }
+  if(low.indexOf("version")>-1||low.indexOf("mise a jour")>-1||low.indexOf("mise à jour")>-1){ setTimeout(function(){ add("C'est la version <b>v1.2</b>. Prochaine version <b>v1.3</b> prévue pour le <b>mercredi 9 Décembre 2026 à 20h00 GMT</b>.","ai"); },200); return; }
+  if(low.indexOf("snapchat")>-1){ setTimeout(function(){ add("Son Snapchat c'est <b>Bimpe Stonehenge Jr.</b>","ai"); },200); return; }
+  if(low.indexOf("whatsapp")>-1||low.indexOf("numero")>-1||low.indexOf("numéro")>-1||low.indexOf("telephone")>-1||low.indexOf("téléphone")>-1){ setTimeout(function(){ add("Son WhatsApp c'est <b>+2250594685427</b>","ai"); },200); return; }
+  if(low.indexOf("equipe")>-1||low.indexOf("équipe")>-1||low.indexOf("club")>-1||low.indexOf("football")>-1||low.indexOf("foot")>-1){ setTimeout(function(){ add("Il joue à <b>Académie Football Club Dieu-Est</b>. Poste : <b>Ailier Droit</b>, numéro <b>16</b>.","ai"); },200); return; }
+  if(low.indexOf("plat")>-1||low.indexOf("manger")>-1||low.indexOf("nourriture")>-1){ setTimeout(function(){ add("Son plat préféré c'est <b>Foutou Banane sauce gombo poisson frais</b>","ai"); },200); return; }
+  if(low.indexOf("tiktok")>-1){ setTimeout(function(){ add("Son TikTok c'est <b>Bimpe Stonehenge Jr.</b>","ai"); },200); return; }
+  if(low.indexOf("instagram")>-1||low.indexOf("insta")>-1){ setTimeout(function(){ add("Son Instagram c'est <b>Bimpe Stonehenge Jr.</b>","ai"); },200); return; }
+  if(low.indexOf("prenom")>-1 && (low.indexOf("createur")>-1||low.indexOf("créateur")>-1||low.indexOf("bimpe")>-1)){ setTimeout(function(){ add("Son prénom c'est <b>Stonehenge Jr.</b>. Nom : <b>Bimpe</b>. Nom complet : <b>Bimpe Stonehenge Jr.</b>","ai"); },200); return; }
+  if(low.indexOf("son age")>-1||low.indexOf("son âge")>-1){ setTimeout(function(){ add("Mon créateur a <b>19 ans</b>. Né le <b>27 Mai 2007</b> à Acra, Ghana.","ai"); },200); return; }
+  if(low.indexOf("taille")>-1 && (low.indexOf("createur")>-1||low.indexOf("créateur")>-1||low.indexOf("bimpe")>-1)){ setTimeout(function(){ add("Mon créateur fait <b>1m65</b>, poids <b>47</b>","ai"); },200); return; }
+  if(low.indexOf("nom complet")>-1){ setTimeout(function(){ add("Son nom complet c'est <b>Bimpe Stonehenge Jr.</b>","ai"); },200); return; }
+  if(low.indexOf("createur")>-1||low.indexOf("créateur")>-1||low.indexOf("bimpe stonehenge")>-1||low.indexOf("qui est")>-1 && low.indexOf("bimpe")>-1){ setTimeout(function(){ add("Mon créateur c'est <b>Bimpe Stonehenge Jr.</b>, surnom <b>Zahèn 369</b>, autre surnom <b>Le génie</b>. 19 ans, d'Agnibilekrou, footballeur à Académie Football Club Dieu-Est, et créateur de BiMPE-Ai v1.2.","ai"); },200); return; }
+  repondreAvecAPI(v);
+}
+async function repondreAvecAPI(v){ if(isBlocked) return; showTyping(); document.getElementById('inp').disabled=true; document.getElementById('sendBtn').disabled=true; try{ var hist=getChatHistory().slice(0,-1); var rep=await appelerAPI(v, hist); hideTyping(); add(rep,"ai"); }catch(e){ hideTyping(); add("Erreur : "+e.message,"ai"); } if(!isBlocked){ document.getElementById('inp').disabled=false; document.getElementById('sendBtn').disabled=false; } }
+(function(){ try{ updateDateBar(); }catch(e){} var h=getChatHistory(); var chat=document.getElementById('chat'); chat.innerHTML=""; var d=getDateHeurePrecise(); if(h.length===0){ add("Salut Boss. Je suis <b>BiMPE-Ai v1.2</b>.<br><br><b>Plus rapide, plus efficace.</b><br>Je n'envoie plus d'emoji sauf si tu me le demandes.<br>Envoie un message et je parle tout seul.<br><b>"+d.date+"</b> - <b>"+d.heure+" GMT</b><br><br>On discute, Boss ?","ai", true); } else { h.slice(-20).forEach(function(m){ var c=document.getElementById('chat'); var d2=document.createElement('div'); d2.className='msg '+(m.who==='me'?'me':'ai'); if(m.who==='ai'){ d2.innerHTML='<div class="msg-avatar">🎄</div><div><div class="msg-bubble">'+m.text+'</div><small>BiMPE-Ai 🎄</small></div>'; } else { d2.innerHTML='<div><div class="msg-bubble">'+m.text+'</div><small>Toi</small></div>'; } c.appendChild(d2); }); chat.scrollTop=chat.scrollHeight; var w=document.getElementById('welcomeCard'); if(w && h.length>1) w.style.display='none'; } })();
 </script>
 </body>
 </html>
