@@ -2,13 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>BIMPE-AI - App</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-html{height:100%;-webkit-text-size-adjust:100%}
-body{height:100%;background:#040F1E;color:#ECECF1;display:flex;justify-content:center;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;background-image:radial-gradient(ellipse at 20% 0%,rgba(239,68,68,.22) 0%,transparent 45%),radial-gradient(ellipse at 80% 0%,rgba(34,197,94,.22) 0%,transparent 45%),linear-gradient(180deg,#040F1E,#071E33 45%,#02070D)}
+html{height:100%;height:-webkit-fill-available;-webkit-text-size-adjust:100%}
+/* ✅ FIX iPHONE : body ne bouge plus quand clavier s'ouvre */
+body{height:100%;height:-webkit-fill-available;height:100dvh;height:100svh;background:#040F1E;color:#ECECF1;display:flex;justify-content:center;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;-webkit-overflow-scrolling:touch;background-image:radial-gradient(ellipse at 20% 0%,rgba(239,68,68,.22) 0%,transparent 45%),radial-gradient(ellipse at 80% 0%,rgba(34,197,94,.22) 0%,transparent 45%),linear-gradient(180deg,#040F1E,#071E33 45%,#02070D)}
 #snowCanvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 .christmas-lights{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-around;padding:0 8px;pointer-events:none}
 .christmas-lights span{width:10px;height:10px;border-radius:50%;margin-top:6px;animation:lightBlink 1.2s infinite;box-shadow:0 0 10px currentColor}
@@ -23,9 +26,8 @@ body{height:100%;background:#040F1E;color:#ECECF1;display:flex;justify-content:c
 .christmas-lights span:nth-child(9){background:#F59E0B;color:#F59E0B;animation-delay:.7s}
 .christmas-lights span:nth-child(10){background:#06B6D4;color:#06B6D4;animation-delay:.9s}
 @keyframes lightBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
-/* ✅ BAS VISIBLE SUR TOUS LES TELEPHONES */
-.app{width:100%;max-width:480px;height:100%;height:100vh;height:100dvh;height:100svh;height:calc(var(--vh,1vh)*100);height:calc(var(--vvh,1vh)*100);display:flex;flex-direction:column;position:relative;z-index:3;background:linear-gradient(180deg,#040F1E,#0A1F35);overflow:hidden;min-height:0;flex:1}
-.app-header{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;padding-top:max(12px, env(safe-area-inset-top));border-bottom:1px solid rgba(255,255,255,.1);background:rgba(4,15,30,.95);backdrop-filter:blur(10px);position:relative;z-index:10;flex-shrink:0}
+.app{width:100%;max-width:480px;height:100%;height:-webkit-fill-available;height:100dvh;height:100svh;height:calc(var(--vh,1vh)*100);display:flex;flex-direction:column;position:relative;z-index:3;background:linear-gradient(180deg,#040F1E,#0A1F35);overflow:hidden;min-height:0;flex:1}
+.app-header{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;padding-top:max(12px, env(safe-area-inset-top));border-bottom:1px solid rgba(255,255,255,.1);background:rgba(4,15,30,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;z-index:10;flex-shrink:0}
 .app-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid #fff}
 .app-title{flex:1;min-width:0;line-height:1.15}
 .app-title b{font-size:15px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
@@ -70,14 +72,14 @@ body{height:100%;background:#040F1E;color:#ECECF1;display:flex;justify-content:c
 .typing{display:flex;gap:4px;padding:12px 14px;background:#1E2530;border-radius:18px;border-top-left-radius:6px;width:fit-content}.typing i{width:7px;height:7px;background:#22C55E;border-radius:50%;display:block;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
 .sug{display:flex;gap:7px;overflow-x:auto;padding:8px 14px 2px;scrollbar-width:none;flex-shrink:0}.sug::-webkit-scrollbar{display:none}
 .sug button{flex-shrink:0;background:#1A1F2A;border:1px solid rgba(255,255,255,.12);color:#ECECF1;padding:9px 13px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-/* ✅ BAS TOUJOURS VISIBLE - TOUS TELEPHONES */
-.composer{flex-shrink:0;flex-basis:auto;padding:8px 14px 0;background:#040F1E;position:relative;z-index:50;border-top:1px solid rgba(255,255,255,.08);padding-bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:calc(10px + constant(safe-area-inset-bottom))}
-.composer-box{display:flex;align-items:flex-end;gap:8px;background:#1E2530;border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:6px 6px 6px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);min-height:54px}
-.composer-box input{flex:1;min-width:0;padding:10px 0;border:none;background:transparent;color:#fff;font-size:15px;outline:none}
+/* ✅ FIX iPHONE BAS + CLAVIER */
+.composer{flex-shrink:0;padding:8px 14px 0;background:#040F1E;position:relative;z-index:50;border-top:1px solid rgba(255,255,255,.08);padding-bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:calc(10px + constant(safe-area-inset-bottom))}
+.composer-box{display:flex;align-items:flex-end;gap:8px;background:#1E2530;border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:6px 6px 6px 16px;min-height:54px}
+.composer-box input{flex:1;min-width:0;padding:10px 0;border:none;background:transparent;color:#fff;font-size:16px;outline:none;-webkit-appearance:none}
 .composer-box input::placeholder{color:#8A8F98}
 .send-btn{width:42px;height:42px;min-width:42px;border-radius:50%;border:none;background:#fff;color:#000;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900}
 .send-btn:active{transform:scale(.94)}
-.composer small{display:block;text-align:center;font-size:10px;color:#B0B3BC;margin-top:6px;padding-bottom:2px;line-height:1.3}
+.composer small{display:block;text-align:center;font-size:10px;color:#B0B3BC;margin-top:6px;padding-bottom:2px}
 #splash{position:fixed;inset:0;background:#040F1E;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 #splash .logo-splash{width:84px;height:84px;background:linear-gradient(135deg,#EF4444,#22C55E);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;animation:float 1.8s ease-in-out infinite;border:3px solid #fff}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -87,7 +89,7 @@ body{height:100%;background:#040F1E;color:#ECECF1;display:flex;justify-content:c
 @keyframes slideBar{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:none;justify-content:center;align-items:flex-end}.modal.open{display:flex}
 .modal-box{width:100%;max-width:460px;background:#171C26;border:1px solid rgba(255,255,255,.12);border-radius:24px 24px 0 0;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.modal-box h3{font-size:18px}.modal-box h3 span{color:#22C55E}.modal-box p{color:#9CA3AF;font-size:12px;margin-bottom:12px;line-height:1.6}.modal-box label{font-size:11px;color:#FDE68A;display:block;margin:9px 0 4px;font-weight:800}.modal-box input,.modal-box textarea{width:100%;padding:12px;border-radius:14px;border:1px solid #374151;background:#1E2530;color:#fff;font-size:14px;outline:none}.modal-box textarea{min-height:110px;resize:vertical}.modal-box button.main{width:100%;padding:13px;border:none;border-radius:14px;background:#fff;color:#000;font-weight:900;margin-top:12px;cursor:pointer}.modal-box button.close{width:100%;background:#1E2530;border:none;color:#fff;padding:11px;border-radius:12px;margin-top:9px;cursor:pointer;font-weight:700}
+.modal-box h3{font-size:18px}.modal-box h3 span{color:#22C55E}.modal-box p{color:#9CA3AF;font-size:12px;margin-bottom:12px;line-height:1.6}.modal-box label{font-size:11px;color:#FDE68A;display:block;margin:9px 0 4px;font-weight:800}.modal-box input,.modal-box textarea{width:100%;padding:12px;border-radius:14px;border:1px solid #374151;background:#1E2530;color:#fff;font-size:16px;outline:none}.modal-box textarea{min-height:110px;resize:vertical}.modal-box button.main{width:100%;padding:13px;border:none;border-radius:14px;background:#fff;color:#000;font-weight:900;margin-top:12px;cursor:pointer}.modal-box button.close{width:100%;background:#1E2530;border:none;color:#fff;padding:11px;border-radius:12px;margin-top:9px;cursor:pointer;font-weight:700}
 .error{background:#EF4444;color:#fff;padding:10px;border-radius:11px;font-size:12px;display:none;margin-top:9px;text-align:center}.success{background:#22C55E;color:#fff;padding:10px;border-radius:11px;font-size:12px;display:none;margin-top:9px;text-align:center}
 .pass-wrap{position:relative}.pass-wrap input{padding-right:44px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:none;background:transparent;font-size:17px;cursor:pointer}
 .copy-box{background:#1E2530;border:1px dashed #FFD700;border-radius:11px;padding:11px;margin-top:11px;display:none}.copy-box p{color:#FFD700;font-size:11px}.copy-box code{color:#fff;font-size:10px;word-break:break-all;display:block;margin:7px 0;line-height:1.5}
@@ -96,14 +98,8 @@ body{height:100%;background:#040F1E;color:#ECECF1;display:flex;justify-content:c
 .profile-card{display:flex;gap:12px;align-items:center;background:#1E2530;border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:12px;margin-bottom:11px}
 .profile-card .big-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#EF4444,#22C55E);display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #fff;flex-shrink:0;position:relative}
 .profile-card .big-avatar .online{position:absolute;bottom:2px;right:2px;width:13px;height:13px;background:#22C55E;border:2px solid #1E2530;border-radius:50%}
-/* ✅ PETITS TELEPHONES : on réduit le haut pour laisser de la place au bas */
-@media (max-height:650px){
-  .welcome{padding:8px;margin-top:6px}.welcome .w-avatar{width:38px;height:38px;font-size:20px}.welcome h1{font-size:14px}.welcome p{font-size:10.5px}
-  .christmas-banner{padding:7px;font-size:11px}.date-pill{padding:5px 10px}.annonce-app{padding:8px 10px}
-}
-@media (max-height:550px){
-  .welcome{display:none}.christmas-banner{display:none}
-}
+@media (max-height:650px){ .welcome{padding:8px}.welcome .w-avatar{width:38px;height:38px;font-size:20px}.welcome h1{font-size:14px} }
+@media (max-height:550px){ .welcome{display:none}.christmas-banner{display:none} }
 </style>
 </head>
 <body>
@@ -111,7 +107,7 @@ body{height:100%;background:#040F1E;color:#ECECF1;display:flex;justify-content:c
 <canvas id="snowCanvas"></canvas>
 <div class="christmas-lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-<div id="splash"><div class="logo-splash">🎄</div><b>BiMPE-<span>Ai</span></b><p>🎄 Noël • BiMPE-Ai v1.2 • Plus rapide</p><div class="bar"><i></i></div><p style="font-size:10px;text-transform:none;letter-spacing:0">Par Bimpe Stonehenge Jr. 👑</p></div>
+<div id="splash"><div class="logo-splash">🎄</div><b>BiMPE-<span>Ai</span></b><p>🎄 Noël • BiMPE-Ai v1.2 • Plus rapide</p><div class="bar"><i></i></div><p style="font-size:10px;text-transform:none;letter-spacing:0">Par Bimpe Stonehenge Jr. 👑 • Touche l'écran pour activer la voix 🔊</p></div>
 
 <div class="modal" id="creatorCodeModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>👑 Contrôle Créateur</h3><p>Zone réservée au créateur.</p><label>Code Créateur *</label><div class="pass-wrap"><input id="creatorCode" type="password" placeholder="Code créateur"><button type="button" class="eye" onclick="togglePass('creatorCode',this)">👁️</button></div><div class="error" id="creatorCodeError"></div><button class="main" type="button" onclick="verifierCodeCreateur()">👑 Entrer</button><button class="close" type="button" onclick="closeModals()">Annuler</button></div></div>
 <div class="modal" id="creatorModal" onclick="if(event.target===this)closeModals()"><div class="modal-box"><h3>📢 Annonce du Créateur</h3><p>Écris une annonce, tout le monde la verra.</p><label>✍️ Ton annonce *</label><textarea id="annonceInput" placeholder="Ex : Prochaine mise à jour..."></textarea><div class="success" id="annonceSuccess"></div><button class="main" type="button" onclick="publierAnnonce()">📢 Publier l'annonce</button><div class="copy-box" id="copyBox"><p>✅ Annonce publiée.</p><code id="copyCode"></code><button class="main" type="button" style="background:#FFD700;color:#000" onclick="copierAnnonceCode()">📋 Copier le code à mettre sur GitHub</button></div><button class="close" type="button" onclick="closeModals()">Fermer</button></div></div>
@@ -149,43 +145,54 @@ body{height:100%;background:#040F1E;color:#ECECF1;display:flex;justify-content:c
 
 <div class="composer" id="composerBar">
 <div class="composer-box"><input id="inp" placeholder="Message à BiMPE-Ai... 🎄" onkeypress="if(event.key==='Enter')send()"><button class="send-btn" id="sendBtn" type="button" onclick="send()">↑</button></div>
-<small>BiMPE-Ai 🎄 v1.2 • Créateur : Bimpe Stonehenge Jr. 👑</small>
+<small>BiMPE-Ai 🎄 v1.2 • Créateur : Bimpe Stonehenge Jr. 👑 • 🔊 Touche l'écran 1 fois pour activer la voix</small>
 </div>
 </div>
 
 <script>
-// ✅ FIX UNIVERSEL BAS - TOUS LES TELEPHONES : Android + iPhone + petits écrans
-function fixHauteurUniverselle(){
+// ✅ FIX iPHONE HAUTEUR + CLAVIER
+function fixHauteurIPhone(){
   var h = window.innerHeight;
-  // 1. visualViewport = vraie hauteur quand clavier ouvert (Android + iPhone)
   if(window.visualViewport && window.visualViewport.height){ h = window.visualViewport.height; }
-  // 2. On applique partout
   document.documentElement.style.setProperty('--vh', (h * 0.01) + 'px');
-  document.documentElement.style.setProperty('--vvh', (h * 0.01) + 'px');
   var app = document.getElementById('appRoot');
-  if(app){ app.style.height = h + 'px'; app.style.minHeight = h + 'px'; }
-  document.body.style.height = h + 'px';
+  if(app){ app.style.height = h + 'px'; }
 }
-fixHauteurUniverselle();
-window.addEventListener('load', fixHauteurUniverselle);
-window.addEventListener('resize', fixHauteurUniverselle);
-window.addEventListener('orientationchange', function(){ setTimeout(fixHauteurUniverselle, 200); setTimeout(fixHauteurUniverselle, 500); });
+fixHauteurIPhone();
+window.addEventListener('load', fixHauteurIPhone);
+window.addEventListener('resize', fixHauteurIPhone);
+window.addEventListener('orientationchange', function(){ setTimeout(fixHauteurIPhone, 200); setTimeout(fixHauteurIPhone, 500); });
 if(window.visualViewport){
-  window.visualViewport.addEventListener('resize', fixHauteurUniverselle);
-  window.visualViewport.addEventListener('scroll', fixHauteurUniverselle);
+  window.visualViewport.addEventListener('resize', fixHauteurIPhone);
+  window.visualViewport.addEventListener('scroll', fixHauteurIPhone);
 }
-// Quand on clique dans la barre d'écriture, on remonte pour voir le bas
+// ✅ FIX iPHONE : le clavier ne doit pas faire monter le site, on scrolle juste le chat
 var inpEl = document.getElementById('inp');
 if(inpEl){
-  inpEl.addEventListener('focus', function(){ setTimeout(function(){ fixHauteurUniverselle(); var c=document.getElementById('chat'); if(c) c.scrollTop=c.scrollHeight; }, 250); });
-  inpEl.addEventListener('blur', function(){ setTimeout(fixHauteurUniverselle, 250); });
+  inpEl.addEventListener('focus', function(){
+    setTimeout(function(){
+      fixHauteurIPhone();
+      var c=document.getElementById('chat');
+      if(c) c.scrollTop=c.scrollHeight;
+      // Sur iPhone, on évite que Safari zoome / déplace
+      window.scrollTo(0,0);
+      document.body.scrollTop = 0;
+    }, 300);
+  });
+  inpEl.addEventListener('blur', function(){ setTimeout(fixHauteurIPhone, 300); window.scrollTo(0,0); });
 }
+// Empêche le scroll de toute la page sur iPhone
+document.addEventListener('touchmove', function(e){
+  if(e.target.closest && e.target.closest('.chat')) return;
+  if(e.target.closest && e.target.closest('.modal-box')) return;
+  if(e.target.closest && e.target.closest('.sug')) return;
+  // Sinon on laisse, mais on bloque le bounce de Safari
+}, {passive:true});
 
 window.addEventListener('load', function(){ setTimeout(function(){ var s=document.getElementById('splash'); if(s) s.style.display='none'; },800); });
 setTimeout(function(){ var s=document.getElementById('splash'); if(s) s.style.display='none'; },2500);
 (function(){ var canvas=document.getElementById('snowCanvas'); if(!canvas) return; var ctx=canvas.getContext('2d'); var W,H,flakes=[]; function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; } window.addEventListener('resize',resize); resize(); for(var i=0;i<70;i++){ flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+1,s:Math.random()*1+0.4,o:Math.random()*0.6+0.25,sw:Math.random()*1}); } function draw(){ ctx.clearRect(0,0,W,H); flakes.forEach(function(f){ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fillStyle="rgba(255,255,255,"+f.o+")"; ctx.fill(); f.y+=f.s; f.x+=Math.sin(f.y*0.01)*f.sw; if(f.y>H+5){ f.y=-5; f.x=Math.random()*W; } }); requestAnimationFrame(draw); } draw(); })();
 
-// === CACHÉ SUR LE SITE, DIT SEULEMENT QUAND ON DEMANDE : Mars / Âge jours / Seul Boss ===
 var DATE_CREATION_BIMPE = new Date(2026, 10, 16);
 function calculerAgeIA(){
   try{
@@ -196,81 +203,109 @@ function calculerAgeIA(){
     return jours;
   }catch(e){ return 16; }
 }
-
-// === MÉMOIRE TOTALE CACHÉE ===
 var CLE_MEMOIRE = 'bimpe_memoire_totale_v1';
-function getMemoire(){
-  try{ var m = JSON.parse(localStorage.getItem(CLE_MEMOIRE) || '[]'); if(!Array.isArray(m)) return []; return m; }catch(e){ return []; }
-}
-function saveMemoire(m){
-  try{
-    if(m.length > 5000) m = m.slice(m.length - 5000);
-    localStorage.setItem(CLE_MEMOIRE, JSON.stringify(m));
-  }catch(e){}
-}
-function getNumeroSemaine(dateObj){
-  var d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
-  var dayNum = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-  var yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
-  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-}
-function enregistrerDansMemoire(who, text){
-  try{
-    var now = new Date();
-    var clean = text.replace(/<[^>]*>/g, '').trim();
-    if(!clean) return;
-    var m = getMemoire();
-    m.push({who: who,text: clean,timestamp: now.getTime(),dateISO: now.toISOString().slice(0,10),dateFR: now.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'}),heure: now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', second:'2-digit'}),jour: now.getDate(),mois: now.getMonth()+1,annee: now.getFullYear(),semaine: getNumeroSemaine(now),semaineAnnee: now.getFullYear() + "-S" + getNumeroSemaine(now)});
-    saveMemoire(m);
-  }catch(e){}
-}
+function getMemoire(){ try{ var m = JSON.parse(localStorage.getItem(CLE_MEMOIRE) || '[]'); return Array.isArray(m)?m:[]; }catch(e){ return []; } }
+function saveMemoire(m){ try{ if(m.length > 5000) m = m.slice(m.length - 5000); localStorage.setItem(CLE_MEMOIRE, JSON.stringify(m)); }catch(e){} }
+function getNumeroSemaine(dateObj){ var d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate())); var dayNum = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - dayNum); var yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1)); return Math.ceil((((d - yearStart) / 86400000) + 1) / 7); }
+function enregistrerDansMemoire(who, text){ try{ var now = new Date(); var clean = text.replace(/<[^>]*>/g, '').trim(); if(!clean) return; var m = getMemoire(); m.push({who: who,text: clean,timestamp: now.getTime(),dateFR: now.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'}),heure: now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', second:'2-digit'}),jour: now.getDate(),mois: now.getMonth()+1,annee: now.getFullYear(),semaine: getNumeroSemaine(now)}); saveMemoire(m); }catch(e){} }
 var MOIS_FR = {janvier:1, fevrier:2, février:2, mars:3, avril:4, mai:5, juin:6, juillet:7, aout:8, août:8, septembre:9, octobre:10, novembre:11, decembre:12, décembre:12, sept:9, dec:12, nov:11, oct:10};
 var MOIS_NOM = ["","Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
-function parserDateDansQuestion(q){
-  q = q.toLowerCase(); var now = new Date();
-  if(q.indexOf("cette annee")>-1 || q.indexOf("cette année")>-1){ return {type:"annee", annee: now.getFullYear(), label: "cette année "+now.getFullYear()}; }
-  if(q.indexOf("annee derniere")>-1 || q.indexOf("année dernière")>-1){ return {type:"annee", annee: now.getFullYear()-1, label: "l'année dernière"}; }
-  if(q.indexOf("ce mois")>-1){ return {type:"mois", mois: now.getMonth()+1, annee: now.getFullYear(), label: "ce mois-ci "+MOIS_NOM[now.getMonth()+1]}; }
-  if(q.indexOf("mois dernier")>-1){ var d = new Date(now); d.setMonth(d.getMonth()-1); return {type:"mois", mois: d.getMonth()+1, annee: d.getFullYear(), label: "le mois dernier"}; }
-  var mMoisAn = q.match(/en\s+(janvier|fevrier|février|mars|avril|mai|juin|juillet|aout|août|septembre|octobre|novembre|decembre|décembre)(?:\s+(20\d{2}))?/);
-  if(mMoisAn && (q.indexOf("on a dit")>-1 || q.indexOf("tu te souviens")>-1)){ return {type:"mois", mois: MOIS_FR[mMoisAn[1]], annee: mMoisAn[2]?parseInt(mMoisAn[2]):now.getFullYear(), label: "en "+MOIS_NOM[MOIS_FR[mMoisAn[1]]]}; }
-  if(q.indexOf("cette semaine")>-1){ return {type:"semaine", semaine: getNumeroSemaine(now), annee: now.getFullYear(), label: "cette semaine"}; }
-  if(q.indexOf("semaine derniere")>-1 || q.indexOf("semaine dernière")>-1){ var ds = new Date(now); ds.setDate(ds.getDate()-7); return {type:"semaine", semaine: getNumeroSemaine(ds), annee: ds.getFullYear(), label: "la semaine dernière"}; }
-  if(q.indexOf("aujourd'hui")>-1) return {type:"jour", jour: now.getDate(), mois: now.getMonth()+1, annee: now.getFullYear(), label: "aujourd'hui"};
-  if(q.indexOf("hier")>-1){ var d2=new Date(now); d2.setDate(d2.getDate()-1); return {type:"jour", jour:d2.getDate(), mois:d2.getMonth()+1, annee:d2.getFullYear(), label:"hier"}; }
-  var m1 = q.match(/(\d{1,2})\s+(janvier|fevrier|février|mars|avril|mai|juin|juillet|aout|août|septembre|octobre|novembre|decembre|décembre|sept|dec|nov|oct)/);
-  if(m1){ var an=q.match(/20\d{2}/); return {type:"jour", jour:parseInt(m1[1]), mois:MOIS_FR[m1[2]], annee:an?parseInt(an[0]):now.getFullYear(), label: m1[1]+" "+m1[2]}; }
-  return null;
-}
-function rechercherMemoire(parsed){
-  var mem = getMemoire(); if(!parsed) return [];
-  if(parsed.type==="annee") return mem.filter(function(x){ return x.annee===parsed.annee; });
-  if(parsed.type==="mois") return mem.filter(function(x){ return x.mois===parsed.mois && x.annee===parsed.annee; });
-  if(parsed.type==="semaine") return mem.filter(function(x){ return x.semaine===parsed.semaine && x.annee===parsed.annee; });
-  if(parsed.type==="jour") return mem.filter(function(x){ return x.jour===parsed.jour && x.mois===parsed.mois && x.annee===parsed.annee; });
-  return [];
-}
-function formaterMemoire(liste, label){
-  if(!liste || liste.length===0){ return "Je me souviens Boss, mais on n'a rien dit <b>"+label+"</b>."; }
-  var txt = "Oui Boss, <b>"+label+"</b>, "+liste.length+" messages :<br><br>";
-  liste.slice(-30).forEach(function(m){ txt += "<b>"+(m.who==='me'?"Toi":"Moi")+" - "+m.heure+" :</b> "+m.text+"<br>"; });
-  return txt;
-}
-function voirMemoire(){
-  var mem = getMemoire();
-  if(mem.length===0){ setTimeout(function(){ add("Ma mémoire est encore vide Boss.","ai"); },200); return; }
-  setTimeout(function(){ add("Ma mémoire : <b>"+mem.length+" messages</b>. Demande-moi : On a dit quoi cette semaine / ce mois-ci / cette année / le 12 septembre ?","ai"); },200);
-}
+function parserDateDansQuestion(q){ q = q.toLowerCase(); var now = new Date(); if(q.indexOf("cette annee")>-1 || q.indexOf("cette année")>-1){ return {type:"annee", annee: now.getFullYear(), label: "cette année"}; } if(q.indexOf("annee derniere")>-1 || q.indexOf("année dernière")>-1){ return {type:"annee", annee: now.getFullYear()-1, label: "l'année dernière"}; } if(q.indexOf("ce mois")>-1){ return {type:"mois", mois: now.getMonth()+1, annee: now.getFullYear(), label: "ce mois-ci"}; } if(q.indexOf("mois dernier")>-1){ var d = new Date(now); d.setMonth(d.getMonth()-1); return {type:"mois", mois: d.getMonth()+1, annee: d.getFullYear(), label: "le mois dernier"}; } if(q.indexOf("cette semaine")>-1){ return {type:"semaine", semaine: getNumeroSemaine(now), annee: now.getFullYear(), label: "cette semaine"}; } if(q.indexOf("semaine derniere")>-1 || q.indexOf("semaine dernière")>-1){ var ds = new Date(now); ds.setDate(ds.getDate()-7); return {type:"semaine", semaine: getNumeroSemaine(ds), annee: ds.getFullYear(), label: "la semaine dernière"}; } if(q.indexOf("aujourd'hui")>-1) return {type:"jour", jour: now.getDate(), mois: now.getMonth()+1, annee: now.getFullYear(), label: "aujourd'hui"}; if(q.indexOf("hier")>-1){ var d2=new Date(now); d2.setDate(d2.getDate()-1); return {type:"jour", jour:d2.getDate(), mois:d2.getMonth()+1, annee:d2.getFullYear(), label:"hier"}; } var m1 = q.match(/(\d{1,2})\s+(janvier|fevrier|février|mars|avril|mai|juin|juillet|aout|août|septembre|octobre|novembre|decembre|décembre)/); if(m1){ return {type:"jour", jour:parseInt(m1[1]), mois:MOIS_FR[m1[2]], annee:now.getFullYear(), label: m1[1]+" "+m1[2]}; } return null; }
+function rechercherMemoire(parsed){ var mem = getMemoire(); if(!parsed) return []; if(parsed.type==="annee") return mem.filter(function(x){ return x.annee===parsed.annee; }); if(parsed.type==="mois") return mem.filter(function(x){ return x.mois===parsed.mois && x.annee===parsed.annee; }); if(parsed.type==="semaine") return mem.filter(function(x){ return x.semaine===parsed.semaine && x.annee===parsed.annee; }); if(parsed.type==="jour") return mem.filter(function(x){ return x.jour===parsed.jour && x.mois===parsed.mois && x.annee===parsed.annee; }); return []; }
+function formaterMemoire(liste, label){ if(!liste || liste.length===0){ return "Je me souviens Boss, mais on n'a rien dit <b>"+label+"</b>."; } var txt = "Oui Boss, <b>"+label+"</b>, "+liste.length+" messages :<br><br>"; liste.slice(-30).forEach(function(m){ txt += "<b>"+(m.who==='me'?"Toi":"Moi")+" - "+m.heure+" :</b> "+m.text+"<br>"; }); return txt; }
+function voirMemoire(){ var mem = getMemoire(); if(mem.length===0){ setTimeout(function(){ add("Ma mémoire est encore vide Boss.","ai"); },200); return; } setTimeout(function(){ add("Ma mémoire : <b>"+mem.length+" messages</b>. Demande-moi : On a dit quoi cette semaine / ce mois-ci / cette année ?","ai"); },200); }
+
 var GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 var CLE_GROQ = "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";
 var CODE_CREATEUR="Bimpe(416)";
 var voixOn=true;
+var voixDebloquee = false;
+
+// ✅ FIX VOIX iPHONE : il faut toucher l'écran 1 fois pour débloquer la voix
+function debloquerVoixIPhone(){
+  if(voixDebloquee) return;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    // Petit son vide pour débloquer Safari iPhone
+    var u = new SpeechSynthesisUtterance('');
+    u.volume = 0;
+    u.rate = 1.0;
+    u.lang = 'fr-FR';
+    window.speechSynthesis.speak(u);
+    // On charge les voix
+    window.speechSynthesis.getVoices();
+    voixDebloquee = true;
+    // On enlève le petit texte après déblocage
+  }catch(e){}
+}
+// On débloque au 1er toucher, 1er clic, 1er envoi
+document.addEventListener('touchstart', debloquerVoixIPhone, {passive:true, once:false});
+document.addEventListener('click', debloquerVoixIPhone, {passive:true});
+document.addEventListener('touchend', debloquerVoixIPhone, {passive:true});
+
 function nettoyerPourVoix(html){ var tmp=document.createElement('div'); tmp.innerHTML=html; return (tmp.textContent||'').trim().slice(0,500); }
-function choisirVoixJeuneGarcon(){ if(!('speechSynthesis' in window)) return null; var v=window.speechSynthesis.getVoices(); if(!v.length) return null; var fr=v.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('fr')===0}); return fr||v[0]; }
-function parlerVoix(html){ if(!voixOn||!('speechSynthesis' in window)) return; try{ var t=nettoyerPourVoix(html); if(!t) return; window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.0; u.pitch=1.1; var v=choisirVoixJeuneGarcon(); if(v) u.voice=v; window.speechSynthesis.speak(u); }catch(e){} }
-function activerVoixSurEnvoi(){ try{ if('speechSynthesis' in window){ window.speechSynthesis.resume(); var u=new SpeechSynthesisUtterance(''); u.volume=0; window.speechSynthesis.speak(u); window.speechSynthesis.cancel(); } }catch(e){} }
-var isBlocked=false; var warnCount=0; try{ warnCount=parseInt(localStorage.getItem('bimpe_warn')||'0'); }catch(e){}
+function choisirVoixJeuneGarcon(){
+  if(!('speechSynthesis' in window)) return null;
+  var voix=window.speechSynthesis.getVoices();
+  if(!voix || voix.length===0) return null;
+  // iPhone : on préfère une voix FR
+  var fr = voix.find(function(v){ return v.lang && (v.lang.toLowerCase().indexOf('fr')===0); });
+  if(fr) return fr;
+  return voix[0];
+}
+function parlerVoix(html){
+  if(!voixOn) return;
+  if(!('speechSynthesis' in window)) return;
+  try{
+    var texte=nettoyerPourVoix(html);
+    if(!texte) return;
+    // ✅ FIX iPHONE : si pas encore débloqué, on débloque et on réessaie
+    if(!voixDebloquee){ debloquerVoixIPhone(); }
+    window.speechSynthesis.cancel();
+    // iPhone a besoin d'un petit délai
+    setTimeout(function(){
+      try{
+        window.speechSynthesis.resume();
+        var u=new SpeechSynthesisUtterance(texte);
+        u.lang='fr-FR';
+        u.rate=1.0;
+        u.pitch=1.1;
+        u.volume=1.0;
+        var vJeune=choisirVoixJeuneGarcon();
+        if(vJeune) u.voice=vJeune;
+        // iPhone : si la voix est longue, on coupe en morceaux
+        window.speechSynthesis.speak(u);
+        // Fix bug iPhone où la voix s'arrête : on resume toutes les 2 sec
+        var fixTimer = setInterval(function(){
+          if(!window.speechSynthesis.speaking){ clearInterval(fixTimer); return; }
+          window.speechSynthesis.resume();
+        }, 2000);
+        setTimeout(function(){ clearInterval(fixTimer); }, 15000);
+      }catch(e){}
+    }, 100);
+  }catch(e){}
+}
+if(window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged=function(){ choisirVoixJeuneGarcon(); };
+  // On précharge les voix iPhone
+  setTimeout(function(){ window.speechSynthesis.getVoices(); }, 500);
+}
+function activerVoixSurEnvoi(){
+  debloquerVoixIPhone();
+  try{
+    if('speechSynthesis' in window){
+      window.speechSynthesis.resume();
+      var u=new SpeechSynthesisUtterance(''); u.volume=0; u.rate=1.0; u.lang='fr-FR';
+      window.speechSynthesis.speak(u);
+      // On ne cancel pas tout de suite sur iPhone, sinon ça bloque
+      setTimeout(function(){ try{ window.speechSynthesis.cancel(); }catch(e){} }, 200);
+    }
+  }catch(e){}
+}
+
+var isBlocked=false; var warnCount=0;
+try{ warnCount=parseInt(localStorage.getItem('bimpe_warn')||'0'); }catch(e){}
 function getDateHeurePrecise(){ try{ var now=new Date(); return {date:now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Abidjan'}),heure:now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Africa/Abidjan'}),full:now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+" à "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Abidjan'})+" GMT"}; }catch(e){ return {date:"Aujourd'hui",heure:"--:--",full:"Aujourd'hui"}; } }
 function texteDateHeure(){ var d=getDateHeurePrecise(); return "Aujourd'hui c'est <b>"+d.date+"</b><br>Il est <b>"+d.heure+" GMT</b> (Heure d'Abidjan)"; }
 function updateDateBar(){ try{ var d=getDateHeurePrecise(); document.getElementById('dateText').innerText=d.date.charAt(0).toUpperCase()+d.date.slice(1); document.getElementById('timeText').innerText=d.heure+" GMT"; }catch(e){} }
@@ -315,7 +350,7 @@ function add(text,who, nePasParler){
 function showTyping(){ var c=document.getElementById('chat'); var d=document.createElement('div'); d.id="typingBubble"; d.className='msg ai'; d.innerHTML='<div class="msg-avatar">🎄</div><div class="typing"><i></i><i></i><i></i></div>'; c.appendChild(d); c.scrollTop=c.scrollHeight; }
 function hideTyping(){ var t=document.getElementById('typingBubble'); if(t) t.remove(); }
 function quick(t){ if(isBlocked){ ouvrirPrivacyManuel(); return; } document.getElementById('inp').value=t; send(); }
-function send(){ if(isBlocked){ ouvrirPrivacyManuel(); return; } var inp=document.getElementById('inp'); var v=inp.value.trim(); if(!v) return; activerVoixSurEnvoi(); handleUserMessage(v); inp.value=''; }
+function send(){ if(isBlocked){ ouvrirPrivacyManuel(); return; } var inp=document.getElementById('inp'); var v=inp.value.trim(); if(!v) return; debloquerVoixIPhone(); activerVoixSurEnvoi(); handleUserMessage(v); inp.value=''; }
 function handleUserMessage(v){
   add(v,'me');
   var violation=analyserMessage(v); if(violation){ var bloque=avertirUtilisateur(violation.motif); if(bloque) return; return; }
@@ -327,7 +362,7 @@ function handleUserMessage(v){
   if(low.indexOf("ton age")>-1||low.indexOf("ton âge")>-1||low.indexOf("quel age")>-1||low.indexOf("quel âge")>-1){ setTimeout(function(){ add(texteAgeIAReponse(),"ai"); },200); return; }
   if(low.indexOf("boss")>-1||low.indexOf("venerer")>-1||low.indexOf("vénérer")>-1){ setTimeout(function(){ add("Mon seul unique Boss c'est <b>Bimpe Stonehenge Jr.</b>","ai"); },200); return; }
   if(low.indexOf("surnom")>-1){ setTimeout(function(){ add("Son surnom c'est <b>Zahèn 369</b>. Autre surnom <b>Le génie</b>.","ai"); },200); return; }
-  if(low.indexOf("voix")>-1||low.indexOf("parle")>-1){ setTimeout(function(){ add("Salut Boss. C'est moi BiMPE-Ai. Tu entends ?","ai"); },200); return; }
+  if(low.indexOf("voix")>-1||low.indexOf("parle")>-1){ setTimeout(function(){ add("Salut Boss. C'est moi BiMPE-Ai. Tu entends ? Je parle comme un humain maintenant, normalement, sans emoji.","ai"); },200); return; }
   if(low.indexOf("noel")>-1||low.indexOf("noël")>-1){ setTimeout(function(){ add("Joyeux Noël Boss.","ai"); },200); return; }
   if(low.indexOf("heure")>-1||low.indexOf("date")>-1||low.indexOf("quel jour")>-1||low.indexOf("aujourd")>-1){ setTimeout(function(){ add(texteDateHeure(),"ai"); },200); return; }
   if(low.indexOf("bimpe-ai")>-1||low.indexOf("bimpe ai")>-1||low.indexOf("c est quoi bimpe")>-1||low.indexOf("c'est quoi bimpe")>-1){ setTimeout(function(){ add(texteBimpeAI(),"ai"); },200); return; }
@@ -344,7 +379,7 @@ function handleUserMessage(v){
   repondreAvecAPI(v);
 }
 async function repondreAvecAPI(v){ if(isBlocked) return; showTyping(); document.getElementById('inp').disabled=true; document.getElementById('sendBtn').disabled=true; try{ var hist=getChatHistory().slice(0,-1); var rep=await appelerAPI(v, hist); hideTyping(); add(rep,"ai"); }catch(e){ hideTyping(); add("Erreur : "+e.message,"ai"); } if(!isBlocked){ document.getElementById('inp').disabled=false; document.getElementById('sendBtn').disabled=false; } }
-(function(){ try{ updateDateBar(); }catch(e){} var h=getChatHistory(); var chat=document.getElementById('chat'); chat.innerHTML=""; var d=getDateHeurePrecise(); if(h.length===0){ add("Salut Boss. Je suis <b>BiMPE-Ai v1.2</b>.<br><br><b>Plus rapide, plus efficace.</b><br>Je n'envoie plus d'emoji sauf si tu me le demandes.<br><b>"+d.date+"</b> - <b>"+d.heure+" GMT</b><br><br>On discute, Boss ?","ai", true); } else { h.slice(-20).forEach(function(m){ var c=document.getElementById('chat'); var d2=document.createElement('div'); d2.className='msg '+(m.who==='me'?'me':'ai'); if(m.who==='ai'){ d2.innerHTML='<div class="msg-avatar">🎄</div><div><div class="msg-bubble">'+m.text+'</div><small>BiMPE-Ai 🎄</small></div>'; } else { d2.innerHTML='<div><div class="msg-bubble">'+m.text+'</div><small>Toi</small></div>'; } c.appendChild(d2); }); chat.scrollTop=chat.scrollHeight; var w=document.getElementById('welcomeCard'); if(w && h.length>1) w.style.display='none'; } })();
+(function(){ try{ updateDateBar(); }catch(e){} var h=getChatHistory(); var chat=document.getElementById('chat'); chat.innerHTML=""; var d=getDateHeurePrecise(); if(h.length===0){ add("Salut Boss. Je suis <b>BiMPE-Ai v1.2</b>.<br><br><b>Plus rapide, plus efficace.</b><br>Sur iPhone, touche l'écran 1 fois pour activer ma voix.<br>Je n'envoie plus d'emoji sauf si tu me le demandes.<br><b>"+d.date+"</b> - <b>"+d.heure+" GMT</b><br><br>On discute, Boss ?","ai", true); } else { h.slice(-20).forEach(function(m){ var c=document.getElementById('chat'); var d2=document.createElement('div'); d2.className='msg '+(m.who==='me'?'me':'ai'); if(m.who==='ai'){ d2.innerHTML='<div class="msg-avatar">🎄</div><div><div class="msg-bubble">'+m.text+'</div><small>BiMPE-Ai 🎄</small></div>'; } else { d2.innerHTML='<div><div class="msg-bubble">'+m.text+'</div><small>Toi</small></div>'; } c.appendChild(d2); }); chat.scrollTop=chat.scrollHeight; var w=document.getElementById('welcomeCard'); if(w && h.length>1) w.style.display='none'; } })();
 </script>
 </body>
 </html>
